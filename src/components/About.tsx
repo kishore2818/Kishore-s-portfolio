@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { Code, Brain, Rocket, Heart } from 'lucide-react';
+import { playSound } from '../utils/audio';
 
 const About: React.FC = () => {
   const [ref, inView] = useInView({
@@ -131,28 +132,35 @@ const About: React.FC = () => {
                 <motion.div
                   key={skillGroup.category}
                   variants={itemVariants}
-                  className="space-y-4"
+                  className="space-y-4 bg-cyber-bg-secondary/40 p-5 rounded-lg border border-cyber-surface/40 hover:border-cyber-violet/30 transition-all duration-300"
                 >
                   <h4 className="font-cyber font-semibold text-cyber-cyan text-lg border-b border-cyber-cyan/30 pb-2">
                     {skillGroup.category}
                   </h4>
-                  <ul className="space-y-2">
+                  <div className="flex flex-wrap gap-2 pt-2">
                     {skillGroup.items.map((skill, skillIndex) => (
-                      <motion.li
+                      <motion.span
                         key={skill}
-                        initial={{ opacity: 0, x: -20 }}
-                        animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 }}
+                        initial={{ opacity: 0, y: 15 }}
+                        animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 15 }}
                         transition={{ 
-                          delay: (groupIndex * 0.1) + (skillIndex * 0.05),
+                          delay: (groupIndex * 0.1) + (skillIndex * 0.03),
                           duration: 0.4 
                         }}
-                        className="flex items-center space-x-3 text-cyber-text-muted hover:text-cyber-text transition-colors cursor-default"
+                        whileHover={{ 
+                          scale: 1.08,
+                          y: -2,
+                          boxShadow: '0 0 15px rgba(0, 255, 255, 0.4)',
+                          borderColor: 'var(--cyber-cyan)',
+                          color: '#ffffff'
+                        }}
+                        onMouseEnter={() => playSound('hover')}
+                        className="px-3 py-1.5 text-xs font-mono text-cyber-text-muted rounded border border-cyber-surface bg-black/30 transition-all cursor-default select-none"
                       >
-                        <div className="w-2 h-2 bg-cyber-violet rounded-full glow-violet" />
-                        <span>{skill}</span>
-                      </motion.li>
+                        {skill}
+                      </motion.span>
                     ))}
-                  </ul>
+                  </div>
                 </motion.div>
               ))}
             </div>

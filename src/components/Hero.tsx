@@ -44,9 +44,9 @@ const Hero: React.FC = () => {
   };
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8">
-      <div className="max-w-6xl mx-auto w-full">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+    <section id="home" className="relative min-h-screen flex lg:items-center justify-center pt-24 pb-12 lg:py-0 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-6xl mx-auto w-full flex items-center">
+        <div className="grid lg:grid-cols-2 gap-12 items-center w-full">
 
           {/* Left: Text Content */}
           <motion.div
@@ -70,7 +70,7 @@ const Hero: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
-              className="text-3xl sm:text-4xl lg:text-5xl font-cyber font-bold text-gradient-cyber mb-4 whitespace-nowrap"
+              className="text-3xl sm:text-4xl lg:text-5xl font-cyber font-bold text-gradient-cyber mb-4 whitespace-normal md:whitespace-nowrap"
             >
               Kishore Abinash
             </motion.h1>
@@ -214,7 +214,7 @@ const Hero: React.FC = () => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.5 }}
-        className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
+        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 hidden md:block"
       >
         <motion.button
           onClick={scrollToAbout}

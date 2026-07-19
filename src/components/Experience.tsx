@@ -1,7 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { Download, Calendar, MapPin, Award, GraduationCap, Briefcase, GraduationCapIcon } from 'lucide-react';
+import { Download, Calendar, MapPin, Award, GraduationCap, Briefcase } from 'lucide-react';
+import { playSound } from '../utils/audio';
 
 const Experience: React.FC = () => {
   const [ref, inView] = useInView({
@@ -10,18 +11,17 @@ const Experience: React.FC = () => {
   });
 
   const experiences = [
-
     {
       type: 'work',
       title: 'MERN-Stack Developer',
       company: 'Mobile Application Hub',
-      location: 'NEC',
-      period: '2024 -2027',
+      location: 'NEC Campus Office',
+      period: '2024 - 2027',
       description: 'Developed and maintained multiple client projects using React, Node.js, and various cloud services. Collaborated with designers and product managers in an agile environment.',
       achievements: [
-        'Built 15+ production applications from scratch',
-        'Integrated third-party APIs and payment systems',
-        'Contributed to open-source projects with 1K+ stars'
+        '💻 Built 15+ production applications from scratch',
+        '🔌 Integrated third-party APIs and payment gateways',
+        '🚀 Scaled developer pipeline and codebase structures'
       ],
       icon: <Briefcase className="w-5 h-5" />,
     },
@@ -33,25 +33,25 @@ const Experience: React.FC = () => {
       period: '2023 - 2027',
       description: 'Pursuing my Bachelor of Engineering in Computer Science at Nandha Engineering College, with a strong foundation in software development, web technologies, and innovative problem-solving.',
       achievements: [
-        'CGPA: 8.04/10.0 in B.E. Computer Science, Nandha Engineering College',
-        'Active in hackathons and full-stack internships',
-        'Built and deployed MERN & AI-driven projects'
+        '🎓 Current CGPA: 8.04/10.0 in CSE Dept',
+        '💡 Active in hackathons and developer groups',
+        '🤖 Built MERN & deep learning edge systems'
       ],
       icon: <GraduationCap className="w-5 h-5" />,
     },
     {
       type: 'schooling',
-      title: 'Higher Scondary Education',
+      title: 'Higher Secondary Education',
       company: 'M.M Matriculation Higher Secondary School',
       location: 'Patemanagaram',
       period: '2023',
-      description: 'Completed my schooling at M.M with an aggregate of 81%, laying a strong foundation for my academic and technical journey.',
+      description: 'Completed my schooling at M.M Matriculation with an aggregate of 81%, laying a strong foundation for my academic and technical journey.',
       achievements: [
-        'Strong academic performance with 81% aggregate',
-        'Built a solid foundation in mathematics, science',
-        'Developed discipline, adaptability, and teamwork skills'
+        '🎒 Completed class XII with an aggregate score of 81%',
+        '➕ Strong foundational knowledge in sciences & mathematics',
+        '👥 Developed discipline, teamwork, and problem-solving skills'
       ],
-      icon: <GraduationCapIcon className="w-5 h-5" />,
+      icon: <GraduationCap className="w-5 h-5" />,
     },
     {
       type: 'achievement',
@@ -59,12 +59,12 @@ const Experience: React.FC = () => {
       company: 'Competitions & Publications',
       location: 'National Level',
       period: '2024 – Present',
-      description: 'Recognised at national-level competitions and research forums for innovation in AI, surveillance technology, and cultural tech solutions.',
+      description: 'Recognized at national-level competitions and research forums for innovation in AI surveillance technology, embedded systems, and digital art tools.',
       achievements: [
-        '🏆 PAALS 2026 Finalist & SIH 2025 Grand Finalist – National-level hackathon finalist and grand finale participant',
-        '📄 IEEE Paper Publisher – Published research on AI-driven surveillance and behavior analysis',
-        '📑 Patent Published – "Edge-Based Unified AI Agent for Autonomous Surveillance Behavior Analysis and Risk-Driven Response"',
-        '🥇 Kaaval Hackathon Title Winner – First place in the Kaaval national-level hackathon'
+        '🥇 Kaaval Hackathon Title Winner – Secured first place in this national security hackathon challenge.',
+        '🏆 SIH 2025 Grand Finalist – Finalist participant in the prestigious Smart India Hackathon.',
+        '📄 IEEE Paper Publisher – Published research paper detailing AI-driven autonomous surveillance models.',
+        '📑 Patent Published – "Edge-Based Unified AI Agent for Autonomous Surveillance Behavior Analysis and Risk-Driven Response".'
       ],
       icon: <Award className="w-5 h-5" />,
     },
@@ -81,7 +81,7 @@ const Experience: React.FC = () => {
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, x: -50 },
+    hidden: { opacity: 0, x: -30 },
     visible: {
       opacity: 1,
       x: 0,
@@ -98,7 +98,7 @@ const Experience: React.FC = () => {
         return 'cyber-cyan';
       case 'education':
         return 'cyber-violet';
-      case 'certification':
+      case 'schooling':
         return 'cyber-green';
       case 'achievement':
         return 'cyber-pink';
@@ -113,17 +113,17 @@ const Experience: React.FC = () => {
         return 'Experience';
       case 'education':
         return 'Education';
-      case 'certification':
-        return 'Certification';
+      case 'schooling':
+        return 'Schooling';
       case 'achievement':
-        return 'Achievement';
+        return 'Honors & Achievement';
       default:
-        return 'Experience';
+        return 'Timeline';
     }
   };
 
   return (
-    <section id="experience" className="py-20 px-4 sm:px-6 lg:px-8 bg-cyber-bg-secondary/50">
+    <section id="experience" className="py-20 px-4 sm:px-6 lg:px-8 bg-cyber-bg-secondary/30 relative">
       <div className="max-w-6xl mx-auto">
         <motion.div
           ref={ref}
@@ -135,91 +135,117 @@ const Experience: React.FC = () => {
           {/* Section Header */}
           <motion.div variants={itemVariants} className="text-center">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-cyber font-bold text-gradient-cyber mb-4">
-              Experience & Education
+              Experience & Achievements
             </h2>
             <p className="text-xl text-cyber-text-muted max-w-3xl mx-auto">
-              A journey of continuous learning and professional growth in the ever-evolving tech landscape.
+              A journey of continuous learning, research milestones, and hackathon victories.
             </p>
             <div className="w-20 h-1 bg-cyber-cyan mx-auto mt-6 glow-cyan" />
           </motion.div>
 
-          {/* Timeline */}
+          {/* Timeline Wrapper */}
           <div className="relative">
-            {/* Timeline Line */}
-            <div className="absolute left-4 md:left-1/2 transform md:-translate-x-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-cyber-cyan via-cyber-violet to-cyber-green" />
+            {/* Center Line for Timeline */}
+            <div className="absolute left-4 md:left-1/2 transform md:-translate-x-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-cyber-cyan via-cyber-violet to-cyber-pink" />
 
             <div className="space-y-12">
               {experiences.map((exp, index) => (
                 <motion.div
                   key={index}
                   variants={itemVariants}
-                  className={`relative flex items-center ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'
-                    } flex-col md:gap-8`}
+                  className={`relative flex items-start ${
+                    index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'
+                  } flex-col md:gap-8`}
                 >
-                  {/* Timeline Dot */}
-                  <div className="absolute left-4 md:left-1/2 transform md:-translate-x-1/2 w-4 h-4 bg-cyber-bg border-2 border-current rounded-full z-10"
-                    style={{ color: `var(--${getTypeColor(exp.type)})` }}>
-                    <div className="absolute inset-1 rounded-full bg-current opacity-60" />
+                  {/* Timeline Dot Indicator */}
+                  <div
+                    className="absolute left-4 md:left-1/2 transform md:-translate-x-1/2 w-4 h-4 bg-cyber-bg border-2 border-current rounded-full z-10 mt-6"
+                    style={{ color: `var(--${getTypeColor(exp.type)})` }}
+                  >
+                    <div className="absolute inset-1 rounded-full bg-current opacity-60 animate-ping" />
                   </div>
 
-                  {/* Content Card */}
-                  <div className={`w-full md:w-5/12 ml-12 md:ml-0 ${index % 2 === 0 ? 'md:text-right' : 'md:text-left'
-                    }`}>
+                  {/* Experience Card */}
+                  <div className={`w-full md:w-5/12 ml-12 md:ml-0 ${index % 2 === 0 ? 'md:text-right' : 'md:text-left'}`}>
                     <motion.div
-                      className="card-cyber p-6 rounded-xl space-y-4"
-                      whileHover={{ scale: 1.02, y: -5 }}
-                      transition={{ duration: 0.3 }}
+                      className={`card-cyber p-6 rounded-xl space-y-4 border ${
+                        exp.type === 'achievement'
+                          ? 'border-cyber-pink/60 shadow-[0_0_20px_rgba(255,0,255,0.15)] bg-cyber-pink/5'
+                          : 'border-cyber-cyan/35'
+                      }`}
+                      whileHover={{ scale: 1.02, y: -4 }}
+                      transition={{ duration: 0.2 }}
+                      onMouseEnter={() => playSound('hover')}
+                      onClick={() => playSound('click')}
                     >
                       {/* Type Badge */}
-                      <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-cyber font-semibold border ${index % 2 === 0 ? 'md:ml-auto' : ''
+                      <div
+                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-cyber font-bold border ${
+                          index % 2 === 0 ? 'md:ml-auto' : ''
                         }`}
                         style={{
                           color: `var(--${getTypeColor(exp.type)})`,
-                          borderColor: `var(--${getTypeColor(exp.type)})`
-                        }}>
+                          borderColor: `var(--${getTypeColor(exp.type)})`,
+                          boxShadow: `0 0 10px rgba(var(--${getTypeColor(exp.type)}), 0.1)`
+                        }}
+                      >
                         {exp.icon}
-                        {getTypeLabel(exp.type)}
+                        {getTypeLabel(exp.type).toUpperCase()}
                       </div>
 
-                      {/* Title and Company */}
-                      <div>
-                        <h3 className="text-xl font-cyber font-bold text-cyber-text mb-1">
+                      {/* Header info */}
+                      <div className="space-y-1">
+                        <h3 className="text-xl font-cyber font-bold text-cyber-text">
                           {exp.title}
                         </h3>
-                        <div className="space-y-1">
-                          <p className="text-lg font-semibold"
-                            style={{ color: `var(--${getTypeColor(exp.type)})` }}>
-                            {exp.company}
-                          </p>
-                          <div className="flex flex-col sm:flex-row gap-2 text-sm text-cyber-text-muted">
-                            <div className="flex items-center gap-1">
-                              <Calendar className="w-4 h-4" />
-                              {exp.period}
-                            </div>
-                            <div className="flex items-center gap-1">
-                              <MapPin className="w-4 h-4" />
-                              {exp.location}
-                            </div>
-                          </div>
+                        <p
+                          className="text-lg font-semibold"
+                          style={{ color: `var(--${getTypeColor(exp.type)})` }}
+                        >
+                          {exp.company}
+                        </p>
+                        <div className={`flex flex-wrap gap-3 text-sm text-cyber-text-muted justify-start ${
+                          index % 2 === 0 ? 'md:justify-end' : 'md:justify-start'
+                        }`}>
+                          <span className="flex items-center gap-1.5">
+                            <Calendar size={14} />
+                            {exp.period}
+                          </span>
+                          <span className="flex items-center gap-1.5">
+                            <MapPin size={14} />
+                            {exp.location}
+                          </span>
                         </div>
                       </div>
 
                       {/* Description */}
-                      <p className="text-cyber-text-muted leading-relaxed">
+                      <p className="text-cyber-text-muted text-sm leading-relaxed">
                         {exp.description}
                       </p>
 
-                      {/* Achievements */}
-                      <ul className="space-y-2">
-                        {exp.achievements.map((achievement, achIndex) => (
-                          <li key={achIndex}
-                            className="flex items-start gap-2 text-sm text-cyber-text-muted">
-                            <div className="w-2 h-2 rounded-full mt-2 flex-shrink-0"
-                              style={{ backgroundColor: `var(--${getTypeColor(exp.type)})` }} />
-                            {achievement}
-                          </li>
-                        ))}
-                      </ul>
+                      {/* Bullet points styled as mini consoles */}
+                      <div className="space-y-2.5 pt-2">
+                        {exp.achievements.map((achievement, achIndex) => {
+                          // Separate emoji icon and string text
+                          const emojiMatch = achievement.match(/^([\uD800-\uDBFF][\uDC00-\uDFFF]|\S+)/);
+                          const emoji = emojiMatch ? emojiMatch[0] : '';
+                          const text = emoji ? achievement.slice(emoji.length).trim() : achievement;
+
+                          return (
+                            <div
+                              key={achIndex}
+                              className={`p-2.5 rounded-lg border text-xs text-cyber-text-muted flex gap-3 text-left items-start ${
+                                exp.type === 'achievement'
+                                  ? 'border-cyber-pink/20 bg-cyber-pink/5 hover:border-cyber-pink/40 hover:text-cyber-text'
+                                  : 'border-cyber-surface/60 hover:border-cyber-cyan/30 hover:text-cyber-text'
+                              } transition-all duration-300`}
+                            >
+                              <span className="text-base select-none mt-0.5">{emoji}</span>
+                              <span className="leading-normal flex-1">{text}</span>
+                            </div>
+                          );
+                        })}
+                      </div>
                     </motion.div>
                   </div>
                 </motion.div>
@@ -227,7 +253,7 @@ const Experience: React.FC = () => {
             </div>
           </div>
 
-          {/* Resume Download */}
+          {/* Resume Download Button */}
           <motion.div
             variants={itemVariants}
             className="text-center pt-8"
@@ -235,18 +261,20 @@ const Experience: React.FC = () => {
             <motion.a
               href="/projects/Kishore Abinash A.pdf"
               download="Kishore Abinash A.pdf"
-              className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-cyber-cyan to-cyber-violet text-cyber-bg rounded-lg font-cyber font-bold text-lg shadow-lg"
+              onClick={() => playSound('success')}
+              onMouseEnter={() => playSound('hover')}
+              className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-cyber-cyan to-cyber-violet text-cyber-bg rounded-lg font-cyber font-bold text-lg shadow-[0_0_20px_rgba(0,255,255,0.2)]"
               whileHover={{
                 scale: 1.05,
-                boxShadow: '0 0 40px rgba(0, 255, 255, 0.8)'
+                boxShadow: '0 0 35px rgba(0, 255, 255, 0.6)'
               }}
               whileTap={{ scale: 0.95 }}
             >
-              <Download size={24} />
-              Download Full Resume
+              <Download size={22} />
+              DOWNLOAD FULL RESUME
             </motion.a>
-            <p className="text-cyber-text-muted mt-3 text-sm">
-              Complete work history, projects, and technical skills
+            <p className="text-cyber-text-muted mt-3 text-xs tracking-wide uppercase font-mono">
+              Complete work history, credentials, and verification sheets
             </p>
           </motion.div>
         </motion.div>

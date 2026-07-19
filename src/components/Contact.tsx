@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { Mail, Linkedin, Github, ExternalLink, Send, CheckCircle, MapPin, Phone } from 'lucide-react';
+import { playSound } from '../utils/audio';
 
 // WhatsApp recipient number (country code + number, no +/spaces)
 const WHATSAPP_NUMBER = '919597277150';
@@ -23,46 +24,45 @@ const Contact: React.FC = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
-
   const socialLinks = [
     {
       name: 'Email',
       icon: <Mail className="w-6 h-6" />,
-      href: 'kishoreabinash2005@gmail.com',
+      href: 'mailto:kishoreabinash2005@gmail.com',
       label: 'kishoreabinash2005@gmail.com',
-      color: 'cyber-cyan',
+      color: 'text-cyber-cyan border-cyber-cyan/30 hover:border-cyber-cyan shadow-[0_0_10px_rgba(0,255,255,0.05)]',
     },
     {
       name: 'LinkedIn',
       icon: <Linkedin className="w-6 h-6" />,
       href: 'https://www.linkedin.com/in/kishore-abinash-a-962516274/',
       label: '/in/kishore-abinash-a',
-      color: 'cyber-violet',
+      color: 'text-cyber-violet border-cyber-violet/30 hover:border-cyber-violet shadow-[0_0_10px_rgba(139,92,246,0.05)]',
     },
     {
       name: 'GitHub',
       icon: <Github className="w-6 h-6" />,
       href: 'https://github.com/kishore2818',
       label: '@kishore2818',
-      color: 'cyber-green',
+      color: 'text-cyber-green border-cyber-green/30 hover:border-cyber-green shadow-[0_0_10px_rgba(0,255,65,0.05)]',
     },
   ];
 
   const contactInfo = [
     {
-      icon: <Mail className="w-5 h-5" />,
+      icon: <Mail className="w-5 h-5 text-cyber-cyan" />,
       label: 'Email',
       value: 'kishoreabinash2005@gmail.com',
     },
     {
-      icon: <Phone className="w-5 h-5" />,
+      icon: <Phone className="w-5 h-5 text-cyber-violet" />,
       label: 'Phone',
       value: '+91 9597277150',
     },
     {
-      icon: <MapPin className="w-5 h-5" />,
+      icon: <MapPin className="w-5 h-5 text-cyber-pink" />,
       label: 'Location',
-      value: '20/112,Market Street, Srivaikuntam,Tuticorin 628-601.',
+      value: 'Tuticorin, Tamil Nadu, India - 628601',
     },
   ];
 
@@ -72,14 +72,17 @@ const Contact: React.FC = () => {
     setErrorMsg('');
 
     try {
-      const text = `Hi, I'm ${formData.name} (${formData.email})\n*Subject:* ${formData.subject}\n\n${formData.message}`;
+      const text = `Hi Kishore, I'm ${formData.name} (${formData.email})\n*Subject:* ${formData.subject}\n\n${formData.message}`;
       const encodedText = encodeURIComponent(text);
       const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedText}`;
+      
+      playSound('success');
       window.open(whatsappUrl, '_blank');
+      
       setIsSubmitted(true);
       setFormData({ name: '', email: '', subject: '', message: '' });
     } catch (err) {
-      setErrorMsg('❌ Failed to open WhatsApp. Please try again.');
+      setErrorMsg('❌ Failed to launch WhatsApp connection. Please try again.');
     } finally {
       setIsLoading(false);
     }
@@ -90,6 +93,8 @@ const Contact: React.FC = () => {
       ...formData,
       [e.target.name]: e.target.value,
     });
+    // Soft sound effect as they type
+    playSound('terminal');
   };
 
   const containerVariants = {
@@ -103,12 +108,12 @@ const Contact: React.FC = () => {
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
+    hidden: { opacity: 0, y: 25 },
     visible: {
       opacity: 1,
       y: 0,
       transition: {
-        duration: 0.6,
+        duration: 0.5,
         ease: "easeOut",
       },
     },
@@ -137,36 +142,37 @@ const Contact: React.FC = () => {
           </motion.div>
 
           <div className="grid lg:grid-cols-2 gap-12">
-            {/* Contact Info */}
+            {/* Contact Details & Social Links */}
             <motion.div variants={itemVariants} className="space-y-8">
               <div>
                 <h3 className="text-2xl font-cyber font-bold text-cyber-cyan mb-6">
                   Get In Touch
                 </h3>
                 <p className="text-cyber-text-muted leading-relaxed mb-8">
-                  Whether you have a project in mind, want to discuss opportunities,
-                  or just want to say hello, I'd love to hear from you. Let's create
+                  Whether you have a project in mind, want to discuss research collaborations,
+                  or simply want to connect, feel free to send a message. Let's create
                   something extraordinary together.
                 </p>
               </div>
 
-              {/* Contact Details */}
+              {/* Information Rows */}
               <div className="space-y-4">
-                {contactInfo.map((info, index) => (
+                {contactInfo.map((info) => (
                   <motion.div
                     key={info.label}
                     variants={itemVariants}
-                    className="flex items-center gap-4 p-4 card-cyber rounded-lg"
+                    className="flex items-center gap-4 p-4 card-cyber rounded-lg border border-cyber-cyan/20"
                     whileHover={{ scale: 1.02 }}
+                    onMouseEnter={() => playSound('hover')}
                   >
-                    <div className="text-cyber-cyan">
+                    <div className="p-2.5 bg-cyber-surface/60 rounded-md border border-cyber-surface">
                       {info.icon}
                     </div>
                     <div>
-                      <p className="text-sm text-cyber-text-muted font-medium">
+                      <p className="text-xs text-cyber-text-muted font-mono uppercase tracking-wider">
                         {info.label}
                       </p>
-                      <p className="text-cyber-text">
+                      <p className="text-cyber-text font-medium">
                         {info.value}
                       </p>
                     </div>
@@ -174,30 +180,32 @@ const Contact: React.FC = () => {
                 ))}
               </div>
 
-              {/* Social Links */}
-              <div className="space-y-4">
-                <h4 className="text-lg font-cyber font-semibold text-cyber-violet">
+              {/* Social Channels */}
+              <div className="space-y-4 pt-4">
+                <h4 className="text-lg font-cyber font-semibold text-cyber-violet uppercase tracking-wide">
                   Connect With Me
                 </h4>
-                <div className="grid gap-4">
-                  {socialLinks.map((social, index) => (
+                <div className="grid gap-3">
+                  {socialLinks.map((social) => (
                     <motion.a
                       key={social.name}
                       href={social.href}
-                      target={social.name !== 'Email' ? '_blank' : undefined}
-                      rel={social.name !== 'Email' ? 'noopener noreferrer' : undefined}
-                      className="flex items-center gap-4 p-4 card-cyber rounded-lg group"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`flex items-center gap-4 p-4 card-cyber rounded-lg group border ${social.color}`}
                       variants={itemVariants}
-                      whileHover={{ scale: 1.02, x: 10 }}
+                      whileHover={{ scale: 1.02, x: 8 }}
+                      onClick={() => playSound('click')}
+                      onMouseEnter={() => playSound('hover')}
                     >
-                      <div className="text-current transition-colors group-hover:text-cyber-cyan">
+                      <div className="text-current transition-colors">
                         {social.icon}
                       </div>
                       <div className="flex-1">
                         <p className="font-medium text-cyber-text group-hover:text-cyber-cyan transition-colors">
                           {social.name}
                         </p>
-                        <p className="text-sm text-cyber-text-muted">
+                        <p className="text-xs text-cyber-text-muted font-mono">
                           {social.label}
                         </p>
                       </div>
@@ -208,7 +216,7 @@ const Contact: React.FC = () => {
               </div>
             </motion.div>
 
-            {/* Contact Form */}
+            {/* Direct Form */}
             <motion.div variants={itemVariants} className="space-y-6">
               <h3 className="text-2xl font-cyber font-bold text-cyber-violet">
                 Send a Message
@@ -216,30 +224,33 @@ const Contact: React.FC = () => {
 
               {isSubmitted ? (
                 <motion.div
-                  initial={{ opacity: 0, scale: 0.9 }}
+                  initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="text-center p-8 card-cyber rounded-lg"
+                  className="text-center p-8 card-cyber rounded-lg border border-cyber-green/50 shadow-[0_0_20px_rgba(0,255,65,0.1)] bg-cyber-green/5"
                 >
-                  <CheckCircle className="w-16 h-16 text-cyber-green mx-auto mb-4" />
+                  <CheckCircle className="w-16 h-16 text-cyber-green mx-auto mb-4 animate-bounce" />
                   <h4 className="text-xl font-cyber font-bold text-cyber-green mb-2">
-                    Redirected to WhatsApp!
+                    Message Compiled!
                   </h4>
-                  <p className="text-cyber-text-muted">
-                    Your message was pre-filled in WhatsApp. Just hit send to reach me instantly!
+                  <p className="text-cyber-text-muted text-sm font-mono">
+                    Pre-filled chat terminal launched in WhatsApp. Hit send to instantly transmit!
                   </p>
                   <motion.button
-                    onClick={() => setIsSubmitted(false)}
-                    className="mt-4 text-cyber-cyan hover:text-cyber-violet transition-colors font-semibold"
+                    onClick={() => {
+                      playSound('click');
+                      setIsSubmitted(false);
+                    }}
+                    className="mt-6 text-xs font-cyber tracking-wider border border-cyber-cyan text-cyber-cyan px-6 py-2.5 rounded hover:bg-cyber-cyan hover:text-cyber-bg transition-colors"
                     whileHover={{ scale: 1.05 }}
                   >
-                    Send Another Message
+                    SEND ANOTHER QUERY
                   </motion.button>
                 </motion.div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div className="grid md:grid-cols-2 gap-6">
                     <div>
-                      <label htmlFor="name" className="block text-sm font-medium text-cyber-text mb-2">
+                      <label htmlFor="name" className="block text-xs font-mono font-semibold text-cyber-cyan mb-2 uppercase tracking-wider">
                         Name *
                       </label>
                       <input
@@ -249,12 +260,13 @@ const Contact: React.FC = () => {
                         value={formData.name}
                         onChange={handleInputChange}
                         required
-                        className="w-full px-4 py-3 bg-cyber-surface border border-cyber-cyan/30 rounded-lg text-cyber-text placeholder-cyber-text-muted focus:border-cyber-cyan focus:outline-none focus:glow-cyan transition-all duration-300"
+                        className="w-full px-4 py-3 bg-cyber-surface border border-cyber-cyan/20 rounded-lg text-cyber-text placeholder-cyber-text-muted/30 focus:border-cyber-cyan focus:ring-1 focus:ring-cyber-cyan/50 focus:outline-none transition-all duration-300 font-mono text-sm"
                         placeholder="Your name"
+                        onMouseEnter={() => playSound('hover')}
                       />
                     </div>
                     <div>
-                      <label htmlFor="email" className="block text-sm font-medium text-cyber-text mb-2">
+                      <label htmlFor="email" className="block text-xs font-mono font-semibold text-cyber-cyan mb-2 uppercase tracking-wider">
                         Email *
                       </label>
                       <input
@@ -264,14 +276,15 @@ const Contact: React.FC = () => {
                         value={formData.email}
                         onChange={handleInputChange}
                         required
-                        className="w-full px-4 py-3 bg-cyber-surface border border-cyber-cyan/30 rounded-lg text-cyber-text placeholder-cyber-text-muted focus:border-cyber-cyan focus:outline-none focus:glow-cyan transition-all duration-300"
+                        className="w-full px-4 py-3 bg-cyber-surface border border-cyber-cyan/20 rounded-lg text-cyber-text placeholder-cyber-text-muted/30 focus:border-cyber-cyan focus:ring-1 focus:ring-cyber-cyan/50 focus:outline-none transition-all duration-300 font-mono text-sm"
                         placeholder="your@email.com"
+                        onMouseEnter={() => playSound('hover')}
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label htmlFor="subject" className="block text-sm font-medium text-cyber-text mb-2">
+                    <label htmlFor="subject" className="block text-xs font-mono font-semibold text-cyber-cyan mb-2 uppercase tracking-wider">
                       Subject *
                     </label>
                     <input
@@ -281,13 +294,14 @@ const Contact: React.FC = () => {
                       value={formData.subject}
                       onChange={handleInputChange}
                       required
-                      className="w-full px-4 py-3 bg-cyber-surface border border-cyber-cyan/30 rounded-lg text-cyber-text placeholder-cyber-text-muted focus:border-cyber-cyan focus:outline-none focus:glow-cyan transition-all duration-300"
-                      placeholder="What's this about?"
+                      className="w-full px-4 py-3 bg-cyber-surface border border-cyber-cyan/20 rounded-lg text-cyber-text placeholder-cyber-text-muted/30 focus:border-cyber-cyan focus:ring-1 focus:ring-cyber-cyan/50 focus:outline-none transition-all duration-300 font-mono text-sm"
+                      placeholder="What is this about?"
+                      onMouseEnter={() => playSound('hover')}
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="message" className="block text-sm font-medium text-cyber-text mb-2">
+                    <label htmlFor="message" className="block text-xs font-mono font-semibold text-cyber-cyan mb-2 uppercase tracking-wider">
                       Message *
                     </label>
                     <textarea
@@ -296,33 +310,34 @@ const Contact: React.FC = () => {
                       value={formData.message}
                       onChange={handleInputChange}
                       required
-                      rows={6}
-                      className="w-full px-4 py-3 bg-cyber-surface border border-cyber-cyan/30 rounded-lg text-cyber-text placeholder-cyber-text-muted focus:border-cyber-cyan focus:outline-none focus:glow-cyan transition-all duration-300 resize-none"
+                      rows={5}
+                      className="w-full px-4 py-3 bg-cyber-surface border border-cyber-cyan/20 rounded-lg text-cyber-text placeholder-cyber-text-muted/30 focus:border-cyber-cyan focus:ring-1 focus:ring-cyber-cyan/50 focus:outline-none transition-all duration-300 resize-none font-mono text-sm"
                       placeholder="Tell me about your project or idea..."
+                      onMouseEnter={() => playSound('hover')}
                     />
                   </div>
 
                   <motion.button
                     type="submit"
                     disabled={isLoading}
-                    className="w-full flex items-center justify-center gap-3 px-8 py-4 button-cyber rounded-lg font-cyber font-bold text-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="w-full flex items-center justify-center gap-3 px-8 py-4 button-cyber rounded-lg font-cyber font-bold text-base disabled:opacity-50 disabled:cursor-not-allowed uppercase tracking-wider"
                     whileHover={{ scale: isLoading ? 1 : 1.02 }}
                     whileTap={{ scale: isLoading ? 1 : 0.98 }}
+                    onMouseEnter={() => playSound('hover')}
                   >
                     {isLoading ? (
-                      <div className="w-6 h-6 border-2 border-cyber-bg border-t-transparent rounded-full animate-spin" />
+                      <div className="w-5 h-5 border-2 border-cyber-bg border-t-transparent rounded-full animate-spin" />
                     ) : (
-                      <Send size={20} />
+                      <Send size={18} />
                     )}
-                    {isLoading ? 'Opening WhatsApp...' : 'Send via WhatsApp'}
+                    {isLoading ? 'Opening Terminal Link...' : 'Send via WhatsApp'}
                   </motion.button>
 
-                  {/* Error message */}
                   {errorMsg && (
                     <motion.p
                       initial={{ opacity: 0, y: -8 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className="text-red-400 text-sm text-center mt-2"
+                      className="text-red-400 text-xs font-mono text-center mt-2"
                     >
                       {errorMsg}
                     </motion.p>
@@ -335,13 +350,13 @@ const Contact: React.FC = () => {
           {/* Footer */}
           <motion.div
             variants={itemVariants}
-            className="text-center pt-16 border-t border-cyber-surface"
+            className="text-center pt-16 border-t border-cyber-surface/60"
           >
-            <p className="text-cyber-text-muted">
-              © 2025 Kishore Abinash. All Rights Reserved.
+            <p className="text-xl md:text-2xl font-cyber font-bold text-gradient-cyber mb-8">
+              "Let's build something incredible together."
             </p>
-            <p className="text-sm text-cyber-text-muted/60 mt-2">
-              "Let’s connect & create something amazing."
+            <p className="text-cyber-text-muted font-mono text-sm">
+              © {new Date().getFullYear()} Kishore Abinash. All Rights Reserved.
             </p>
           </motion.div>
         </motion.div>
