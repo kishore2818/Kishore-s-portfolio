@@ -145,42 +145,72 @@ const Hero: React.FC = () => {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
             className="flex justify-center items-center"
+            style={{ perspective: 1000 }}
           >
-            <div className="relative">
-              {/* Spinning border ring */}
+            <motion.div
+              className="relative group"
+              whileHover={{ scale: 1.03, rotateY: 5, rotateX: -3 }}
+              transition={{ type: 'spring', stiffness: 260, damping: 20 }}
+            >
+              {/* Animated neon gradient border glow */}
               <motion.div
-                className="absolute inset-0 rounded-full"
+                className="absolute -inset-[3px] rounded-2xl opacity-90 group-hover:opacity-100 transition-opacity"
                 style={{
-                  background: 'conic-gradient(from 0deg, #00ffff, #8b5cf6, #ec4899, #00ffff)',
-                  padding: '3px',
-                  borderRadius: '50%',
+                  background: 'linear-gradient(135deg, #00ffff, #8b5cf6, #ec4899, #00ffff)',
+                  backgroundSize: '250% 250%',
                 }}
-                animate={{ rotate: 360 }}
-                transition={{ duration: 6, repeat: Infinity, ease: 'linear' }}
+                animate={{
+                  backgroundPosition: ['0% 50%', '100% 50%', '0% 50%'],
+                }}
+                transition={{ duration: 5, repeat: Infinity, ease: 'linear' }}
               />
 
-              {/* Outer glow ring */}
-              <div
-                className="absolute inset-0 rounded-full"
-                style={{
-                  boxShadow: '0 0 40px rgba(0,255,255,0.4), 0 0 80px rgba(139,92,246,0.2)',
-                  borderRadius: '50%',
+              {/* Pulsing outer cyber aura */}
+              <motion.div
+                className="absolute -inset-2 rounded-3xl pointer-events-none"
+                animate={{
+                  boxShadow: [
+                    '0 0 30px rgba(0,255,255,0.35), 0 0 60px rgba(139,92,246,0.2)',
+                    '0 0 45px rgba(236,72,153,0.45), 0 0 85px rgba(0,255,255,0.3)',
+                    '0 0 30px rgba(0,255,255,0.35), 0 0 60px rgba(139,92,246,0.2)',
+                  ],
                 }}
+                transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
               />
 
-              {/* Photo container */}
+              {/* Animated HUD corner targeting brackets */}
+              <motion.span
+                className="absolute -top-2 -left-2 w-5 h-5 border-t-2 border-l-2 border-cyber-cyan rounded-tl-md z-20 pointer-events-none"
+                animate={{ opacity: [0.5, 1, 0.5], scale: [1, 1.08, 1] }}
+                transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
+              />
+              <motion.span
+                className="absolute -top-2 -right-2 w-5 h-5 border-t-2 border-r-2 border-cyber-pink rounded-tr-md z-20 pointer-events-none"
+                animate={{ opacity: [0.5, 1, 0.5], scale: [1, 1.08, 1] }}
+                transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
+              />
+              <motion.span
+                className="absolute -bottom-2 -left-2 w-5 h-5 border-b-2 border-l-2 border-cyber-violet rounded-bl-md z-20 pointer-events-none"
+                animate={{ opacity: [0.5, 1, 0.5], scale: [1, 1.08, 1] }}
+                transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
+              />
+              <motion.span
+                className="absolute -bottom-2 -right-2 w-5 h-5 border-b-2 border-r-2 border-cyber-cyan rounded-br-md z-20 pointer-events-none"
+                animate={{ opacity: [0.5, 1, 0.5], scale: [1, 1.08, 1] }}
+                transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut', delay: 1.5 }}
+              />
+
+              {/* Photo container - 3:4 portrait rectangle */}
               <div
-                className="relative w-64 h-64 sm:w-80 sm:h-80 rounded-full overflow-hidden"
+                className="relative w-64 sm:w-72 md:w-80 rounded-2xl overflow-hidden bg-cyber-surface"
                 style={{
-                  border: '3px solid transparent',
-                  background: 'linear-gradient(135deg, #0d1117, #1a0533) padding-box, conic-gradient(from 0deg, #00ffff, #8b5cf6, #ec4899, #00ffff) border-box',
+                  aspectRatio: '3 / 4',
                 }}
               >
                 <img
                   src="/projects/profile.jpg"
                   alt="Kishore Abinash"
-                  className="w-full h-full object-cover"
-                  style={{ objectPosition: 'center 30%' }}
+                  className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                   onError={(e) => {
                     const target = e.currentTarget;
                     target.style.display = 'none';
@@ -193,28 +223,55 @@ const Hero: React.FC = () => {
                     }
                   }}
                 />
+
+                {/* Holographic scanner beam */}
+                <motion.div
+                  className="absolute inset-x-0 h-12 pointer-events-none z-10"
+                  style={{
+                    background: 'linear-gradient(180deg, transparent, rgba(0, 255, 255, 0.22), transparent)',
+                    borderBottom: '1px solid rgba(0, 255, 255, 0.45)',
+                  }}
+                  animate={{ top: ['-15%', '110%'] }}
+                  transition={{ duration: 3.8, repeat: Infinity, ease: 'easeInOut', repeatDelay: 1.5 }}
+                />
+
+                {/* Bottom cyber HUD badge */}
+                <div className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-cyber-bg/90 via-cyber-bg/50 to-transparent z-10 flex items-center justify-between">
+                  <div className="flex items-center gap-2 px-2.5 py-1 rounded-full bg-cyber-bg/80 border border-cyber-cyan/40 backdrop-blur-sm">
+                    <motion.span
+                      className="w-2 h-2 rounded-full bg-emerald-400"
+                      animate={{ opacity: [1, 0.3, 1], scale: [1, 1.25, 1] }}
+                      transition={{ duration: 1.5, repeat: Infinity }}
+                      style={{ boxShadow: '0 0 8px #34d399' }}
+                    />
+                    <span className="text-[11px] font-mono text-cyber-cyan tracking-wider">ONLINE</span>
+                  </div>
+                  <span className="text-[11px] font-cyber text-cyber-text/90 tracking-widest bg-cyber-bg/70 px-2.5 py-1 rounded-full border border-cyber-violet/40 backdrop-blur-sm">
+                    AI // DEV
+                  </span>
+                </div>
               </div>
 
               {/* Floating orb decorations */}
               <motion.div
-                className="absolute -top-2 -right-2 w-5 h-5 bg-cyber-cyan rounded-full"
+                className="absolute -top-3 -right-3 w-5 h-5 bg-cyber-cyan rounded-full z-20"
                 style={{ boxShadow: '0 0 12px #00ffff' }}
                 animate={{ y: [0, -12, 0], scale: [1, 1.2, 1] }}
                 transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
               />
               <motion.div
-                className="absolute -bottom-3 -left-3 w-4 h-4 bg-cyber-violet rounded-full"
+                className="absolute -bottom-3 -left-3 w-4 h-4 bg-cyber-violet rounded-full z-20"
                 style={{ boxShadow: '0 0 10px #8b5cf6' }}
                 animate={{ y: [0, 14, 0], scale: [1, 0.8, 1] }}
                 transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
               />
               <motion.div
-                className="absolute top-1/2 -left-6 w-3 h-3 bg-cyber-pink rounded-full"
+                className="absolute top-1/2 -left-6 w-3 h-3 bg-cyber-pink rounded-full z-20"
                 style={{ boxShadow: '0 0 8px #ec4899' }}
                 animate={{ x: [0, -10, 0], scale: [1, 1.3, 1] }}
                 transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
               />
-            </div>
+            </motion.div>
           </motion.div>
 
         </div>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="cyberGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00ffff" />
+      <stop offset="50%" stop-color="#8b5cf6" />
+      <stop offset="100%" stop-color="#ec4899" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#0a0e17" />
+  <circle cx="32" cy="32" r="24" fill="none" stroke="url(#cyberGrad)" stroke-width="3" stroke-dasharray="36 14">
+    <animateTransform attributeName="transform" type="rotate" from="0 32 32" to="360 32 32" dur="3s" repeatCount="indefinite" />
+  </circle>
+  <text x="32" y="38" text-anchor="middle" font-family="Orbitron, monospace, sans-serif" font-weight="900" font-size="20" fill="#00ffff">KA</text>
+</svg>
