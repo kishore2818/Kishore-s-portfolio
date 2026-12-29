@@ -13,15 +13,16 @@ const Experience: React.FC = () => {
   const experiences = [
     {
       type: 'work',
-      title: 'MERN-Stack Developer',
-      company: 'Mobile Application Hub',
-      location: 'NEC Campus Office',
-      period: '2024 - 2027',
-      description: 'Developed and maintained multiple client projects using React, Node.js, and various cloud services. Collaborated with designers and product managers in an agile environment.',
+      title: 'Intern',
+      company: 'Ricoz Innovations',
+      link: 'https://innovation.ricoz.in/',
+      location: 'India',
+      period: 'Internship',
+      description: 'Worked as an Intern at Ricoz Innovations, contributing to modern web engineering, digital product development, and innovation workflows.',
       achievements: [
-        '💻 Built 15+ production applications from scratch',
-        '🔌 Integrated third-party APIs and payment gateways',
-        '🚀 Scaled developer pipeline and codebase structures'
+        '💻 Contributed to full-stack web and product development',
+        '🚀 Collaborated on real-world engineering & innovation tasks',
+        '🌐 Platform: https://innovation.ricoz.in/'
       ],
       icon: <Briefcase className="w-5 h-5" />,
     },
@@ -41,18 +42,32 @@ const Experience: React.FC = () => {
     },
     {
       type: 'work',
-      title: 'Intern',
-      company: 'Ricoz Innovations',
-      link: 'https://innovation.ricoz.in/',
-      location: 'India',
-      period: 'Internship',
-      description: 'Worked as an Intern at Ricoz Innovations, contributing to modern web engineering, digital product development, and innovation workflows.',
+      title: 'MERN-Stack Developer',
+      company: 'Mobile Application Hub',
+      location: 'NEC Campus Office',
+      period: '2024 - 2025',
+      description: 'Developed and maintained multiple client projects using React, Node.js, and various cloud services. Collaborated with designers and product managers in an agile environment.',
       achievements: [
-        '💻 Contributed to full-stack web and product development',
-        '🚀 Collaborated on real-world engineering & innovation tasks',
-        '🌐 Platform: https://innovation.ricoz.in/'
+        '💻 Built 15+ production applications from scratch',
+        '🔌 Integrated third-party APIs and payment gateways',
+        '🚀 Scaled developer pipeline and codebase structures'
       ],
       icon: <Briefcase className="w-5 h-5" />,
+    },
+    {
+      type: 'achievement',
+      title: 'Achievements & Recognition',
+      company: 'Competitions & Publications',
+      location: 'National Level',
+      period: '2024 – Present',
+      description: 'Recognized at national-level competitions and research forums for innovation in AI surveillance technology, embedded systems, and digital art tools.',
+      achievements: [
+        '🥇 Kaaval Hackathon Title Winner – Secured first place in this national security hackathon challenge.',
+        '🏆 SIH 2025 Grand Finalist – Finalist participant in the prestigious Smart India Hackathon.',
+        '📄 IEEE Paper Publisher – Published research paper detailing AI-driven autonomous surveillance models.',
+        '📑 Patent Published – "Edge-Based Unified AI Agent for Autonomous Surveillance Behavior Analysis and Risk-Driven Response".'
+      ],
+      icon: <Award className="w-5 h-5" />,
     },
     {
       type: 'education',
@@ -81,21 +96,6 @@ const Experience: React.FC = () => {
         '👥 Developed discipline, teamwork, and problem-solving skills'
       ],
       icon: <GraduationCap className="w-5 h-5" />,
-    },
-    {
-      type: 'achievement',
-      title: 'Achievements & Recognition',
-      company: 'Competitions & Publications',
-      location: 'National Level',
-      period: '2024 – Present',
-      description: 'Recognized at national-level competitions and research forums for innovation in AI surveillance technology, embedded systems, and digital art tools.',
-      achievements: [
-        '🥇 Kaaval Hackathon Title Winner – Secured first place in this national security hackathon challenge.',
-        '🏆 SIH 2025 Grand Finalist – Finalist participant in the prestigious Smart India Hackathon.',
-        '📄 IEEE Paper Publisher – Published research paper detailing AI-driven autonomous surveillance models.',
-        '📑 Patent Published – "Edge-Based Unified AI Agent for Autonomous Surveillance Behavior Analysis and Risk-Driven Response".'
-      ],
-      icon: <Award className="w-5 h-5" />,
     },
   ];
 
