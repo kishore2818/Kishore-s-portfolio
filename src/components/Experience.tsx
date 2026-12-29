@@ -267,18 +267,44 @@ const Experience: React.FC = () => {
                           const emojiMatch = achievement.match(/^([\uD800-\uDBFF][\uDC00-\uDFFF]|\S+)/);
                           const emoji = emojiMatch ? emojiMatch[0] : '';
                           const text = emoji ? achievement.slice(emoji.length).trim() : achievement;
+                          const urlMatch = text.match(/https?:\/\/\S+/);
+                          const url = urlMatch ? urlMatch[0] : null;
+                          const displayText = url
+                            ? text.replace(url, url.replace(/^https?:\/\//, '').replace(/\/+$/, ''))
+                            : text;
+
+                          const pillClass = `p-1.5 sm:p-2.5 rounded-lg border text-[10px] sm:text-xs text-cyber-text-muted flex gap-1.5 sm:gap-3 text-left items-start ${
+                            exp.type === 'achievement'
+                              ? 'border-cyber-pink/20 bg-cyber-pink/5 hover:border-cyber-pink/40 hover:text-cyber-text'
+                              : 'border-cyber-surface/60 hover:border-cyber-cyan/30 hover:text-cyber-text'
+                          } transition-all duration-300`;
+
+                          if (url) {
+                            return (
+                              <a
+                                key={achIndex}
+                                href={url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  playSound('click');
+                                }}
+                                className={`${pillClass} hover:text-cyber-cyan hover:border-cyber-cyan/50 cursor-pointer`}
+                              >
+                                <span className="text-xs sm:text-base select-none mt-0.5 shrink-0">{emoji}</span>
+                                <span className="leading-snug sm:leading-normal flex-1 underline decoration-cyber-cyan/40 underline-offset-2">{displayText}</span>
+                              </a>
+                            );
+                          }
 
                           return (
                             <div
                               key={achIndex}
-                              className={`p-1.5 sm:p-2.5 rounded-lg border text-[10px] sm:text-xs text-cyber-text-muted flex gap-1.5 sm:gap-3 text-left items-start ${
-                                exp.type === 'achievement'
-                                  ? 'border-cyber-pink/20 bg-cyber-pink/5 hover:border-cyber-pink/40 hover:text-cyber-text'
-                                  : 'border-cyber-surface/60 hover:border-cyber-cyan/30 hover:text-cyber-text'
-                              } transition-all duration-300`}
+                              className={pillClass}
                             >
                               <span className="text-xs sm:text-base select-none mt-0.5 shrink-0">{emoji}</span>
-                              <span className="leading-snug sm:leading-normal flex-1 line-clamp-2 sm:line-clamp-none">{text}</span>
+                              <span className="leading-snug sm:leading-normal flex-1 line-clamp-2 sm:line-clamp-none">{displayText}</span>
                             </div>
                           );
                         })}
