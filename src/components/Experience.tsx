@@ -32,10 +32,10 @@ const Experience: React.FC = () => {
       company: 'Mahat Labs · Mobile App Hub',
       location: 'NEC Campus / India',
       period: '2024 - 2025',
-      description: 'Completed a 28-day full-stack internship at Mahat Labs Pvt Ltd and built 15+ production MERN applications at Mobile Application Hub (2024 - 2025).',
+      description: 'Completed a 28-day full-stack internship at Mahat Labs Pvt Ltd and learned MERN stack concepts while working on projects at Mobile Application Hub (2024 - 2025).',
       achievements: [
         '🏢 Mahat Labs: 28-day full-stack intern',
-        '💻 Mobile App Hub (2024–2025): 15+ MERN apps',
+        '💻 Mobile App Hub (2024–2025): MERN stack & projects',
         '🔌 Built REST APIs, UI & cloud deployments'
       ],
       icon: <Briefcase className="w-5 h-5" />,
