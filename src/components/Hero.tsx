@@ -93,7 +93,7 @@ const Hero: React.FC = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.8 }}
-              className="text-base sm:text-lg lg:text-xl text-cyber-text-muted max-w-2xl mx-auto lg:mx-0 leading-relaxed"
+              className="text-sm sm:text-lg lg:text-xl text-cyber-text-muted max-w-2xl mx-auto lg:mx-0 leading-relaxed line-clamp-2 sm:line-clamp-none"
             >
               I craft exceptional digital experiences through cutting-edge web technologies
               and artificial intelligence, turning complex problems into elegant solutions.

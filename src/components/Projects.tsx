@@ -272,18 +272,20 @@ const Projects: React.FC = () => {
                       {project.title}
                     </h3>
 
-                    <p className="text-cyber-text-muted text-xs sm:text-sm leading-relaxed line-clamp-3 sm:line-clamp-none">
+                    <p className="hidden sm:block text-cyber-text-muted text-sm leading-relaxed">
                       {project.description}
                     </p>
                   </div>
 
-                  <div className="space-y-4 pt-4">
+                  <div className="space-y-3 sm:space-y-4 pt-2 sm:pt-4">
                     {/* Tech Stack */}
                     <div className="flex flex-wrap gap-1.5">
-                      {project.tech.map((tech) => (
+                      {project.tech.map((tech, techIndex) => (
                         <span
                           key={tech}
-                          className="px-2.5 py-0.5 text-[10px] sm:text-xs font-medium bg-cyber-surface/50 text-cyber-cyan rounded-full border border-cyber-cyan/20 hover:border-cyber-cyan transition-colors"
+                          className={`px-2 sm:px-2.5 py-0.5 text-[10px] sm:text-xs font-medium bg-cyber-surface/50 text-cyber-cyan rounded-full border border-cyber-cyan/20 hover:border-cyber-cyan transition-colors ${
+                            techIndex >= 3 ? 'hidden sm:inline-block' : ''
+                          }`}
                         >
                           {tech}
                         </span>

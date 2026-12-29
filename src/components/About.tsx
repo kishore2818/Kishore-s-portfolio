@@ -85,7 +85,28 @@ const About: React.FC = () => {
               <h3 className="text-2xl font-cyber font-semibold text-cyber-cyan">
                 Building the Future, One Line at a Time
               </h3>
-              <div className="space-y-4 text-lg text-cyber-text-muted leading-relaxed">
+              {/* Crisp bullet summary for mobile */}
+              <ul className="sm:hidden space-y-2.5 text-sm text-cyber-text-muted">
+                <li className="flex items-start gap-2">
+                  <span className="text-cyber-cyan mt-0.5">▹</span>
+                  <span>MERN Stack Developer building scalable, high-performance web apps.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-cyber-cyan mt-0.5">▹</span>
+                  <span>Hands-on experience in Java, Python, AI/ML &amp; Computer Vision.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-cyber-cyan mt-0.5">▹</span>
+                  <span>Cloud Practitioner exploring scalable deployment &amp; cloud services.</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-cyber-cyan mt-0.5">▹</span>
+                  <span>Strong teamwork, rapid prototyping &amp; continuous learning mindset.</span>
+                </li>
+              </ul>
+
+              {/* Full bio for tablet/desktop */}
+              <div className="hidden sm:block space-y-4 text-lg text-cyber-text-muted leading-relaxed">
                 <p>
                  I am a MERN Stack Developer skilled in building end-to-end web applications using modern technologies. My focus lies in creating scalable, intuitive, and high-performance solutions.
                 </p>
@@ -116,7 +137,7 @@ const About: React.FC = () => {
                   <h4 className="font-cyber font-semibold text-cyber-text text-sm sm:text-base mb-1 sm:mb-2">
                     {passion.title}
                   </h4>
-                  <p className="text-xs sm:text-sm text-cyber-text-muted">
+                  <p className="text-xs sm:text-sm text-cyber-text-muted line-clamp-2 sm:line-clamp-none">
                     {passion.description}
                   </p>
                 </motion.div>

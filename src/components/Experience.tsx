@@ -166,7 +166,7 @@ const Experience: React.FC = () => {
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-cyber font-bold text-gradient-cyber mb-4">
               Experience & Achievements
             </h2>
-            <p className="text-xl text-cyber-text-muted max-w-3xl mx-auto">
+            <p className="text-sm sm:text-xl text-cyber-text-muted max-w-3xl mx-auto">
               A journey of continuous learning, research milestones, and hackathon victories.
             </p>
             <div className="w-20 h-1 bg-cyber-cyan mx-auto mt-6 glow-cyan" />
@@ -262,8 +262,8 @@ const Experience: React.FC = () => {
                         </div>
                       </div>
 
-                      {/* Description */}
-                      <p className="text-cyber-text-muted text-[11px] sm:text-sm leading-relaxed">
+                      {/* Description (desktop/tablet only; mobile stays crisp with bullets) */}
+                      <p className="hidden sm:block text-cyber-text-muted text-sm leading-relaxed">
                         {exp.description}
                       </p>
 
@@ -284,8 +284,8 @@ const Experience: React.FC = () => {
                                   : 'border-cyber-surface/60 hover:border-cyber-cyan/30 hover:text-cyber-text'
                               } transition-all duration-300`}
                             >
-                              <span className="text-xs sm:text-base select-none mt-0.5">{emoji}</span>
-                              <span className="leading-normal flex-1">{text}</span>
+                              <span className="text-xs sm:text-base select-none mt-0.5 shrink-0">{emoji}</span>
+                              <span className="leading-snug sm:leading-normal flex-1 line-clamp-2 sm:line-clamp-none">{text}</span>
                             </div>
                           );
                         })}
