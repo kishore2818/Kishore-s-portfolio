@@ -288,22 +288,23 @@ const Experience: React.FC = () => {
             variants={itemVariants}
             className="text-center pt-8"
           >
-            <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
+            <div className="grid grid-cols-2 sm:flex sm:flex-row justify-center items-center gap-2.5 sm:gap-4 max-w-md sm:max-w-none mx-auto">
               <motion.a
                 href="/projects/KISHORE_ABINASH_A_CV.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => playSound('success')}
                 onMouseEnter={() => playSound('hover')}
-                className="inline-flex items-center justify-center w-full max-w-xs sm:w-auto sm:max-w-none gap-3 px-6 sm:px-8 py-3.5 sm:py-4 border-2 border-cyber-cyan text-cyber-cyan hover:bg-cyber-cyan hover:text-cyber-bg rounded-lg font-cyber font-bold text-base sm:text-lg transition-all duration-300 shadow-[0_0_20px_rgba(0,255,255,0.15)]"
+                className="inline-flex items-center justify-center w-full sm:w-auto gap-1.5 sm:gap-3 px-3 sm:px-8 py-3 sm:py-4 border-2 border-cyber-cyan text-cyber-cyan hover:bg-cyber-cyan hover:text-cyber-bg rounded-lg font-cyber font-bold text-xs sm:text-lg whitespace-nowrap transition-all duration-300 shadow-[0_0_20px_rgba(0,255,255,0.15)]"
                 whileHover={{
                   scale: 1.05,
                   boxShadow: '0 0 35px rgba(0, 255, 255, 0.6)'
                 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <Eye size={22} />
-                VIEW FULL RESUME
+                <Eye size={16} className="sm:w-[22px] sm:h-[22px] shrink-0" />
+                <span className="sm:hidden">VIEW RESUME</span>
+                <span className="hidden sm:inline">VIEW FULL RESUME</span>
               </motion.a>
 
               <motion.a
@@ -311,15 +312,16 @@ const Experience: React.FC = () => {
                 download="KISHORE_ABINASH_A_CV.pdf"
                 onClick={() => playSound('success')}
                 onMouseEnter={() => playSound('hover')}
-                className="inline-flex items-center justify-center w-full max-w-xs sm:w-auto sm:max-w-none gap-3 px-6 sm:px-8 py-3.5 sm:py-4 bg-gradient-to-r from-cyber-cyan to-cyber-violet text-cyber-bg rounded-lg font-cyber font-bold text-base sm:text-lg shadow-[0_0_20px_rgba(0,255,255,0.2)]"
+                className="inline-flex items-center justify-center w-full sm:w-auto gap-1.5 sm:gap-3 px-3 sm:px-8 py-3 sm:py-4 bg-gradient-to-r from-cyber-cyan to-cyber-violet text-cyber-bg rounded-lg font-cyber font-bold text-xs sm:text-lg whitespace-nowrap shadow-[0_0_20px_rgba(0,255,255,0.2)]"
                 whileHover={{
                   scale: 1.05,
                   boxShadow: '0 0 35px rgba(0, 255, 255, 0.6)'
                 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <Download size={22} />
-                DOWNLOAD FULL RESUME
+                <Download size={16} className="sm:w-[22px] sm:h-[22px] shrink-0" />
+                <span className="sm:hidden">DOWNLOAD</span>
+                <span className="hidden sm:inline">DOWNLOAD FULL RESUME</span>
               </motion.a>
             </div>
             <p className="text-cyber-text-muted mt-3 text-xs tracking-wide uppercase font-mono">
