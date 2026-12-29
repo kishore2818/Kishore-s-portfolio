@@ -200,17 +200,17 @@ const Hero: React.FC = () => {
                 transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut', delay: 1.5 }}
               />
 
-              {/* Photo container - 3:4 portrait rectangle */}
+              {/* Photo container - full portrait 1004x1567 */}
               <div
                 className="relative w-64 sm:w-72 md:w-80 rounded-2xl overflow-hidden bg-cyber-surface"
                 style={{
-                  aspectRatio: '3 / 4',
+                  aspectRatio: '1004 / 1567',
                 }}
               >
                 <img
                   src="/projects/profile.jpg"
                   alt="Kishore Abinash"
-                  className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-105"
                   onError={(e) => {
                     const target = e.currentTarget;
                     target.style.display = 'none';
