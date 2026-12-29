@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Terminal, Volume2, VolumeX } from 'lucide-react';
 import { playSound } from '../utils/audio';
 
@@ -40,11 +40,23 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal }) => {
   };
 
   const scrollToSection = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+    const wasMobileOpen = isMobileMenuOpen;
     setIsMobileMenuOpen(false);
+
+    const performScroll = () => {
+      const element = document.querySelector(href);
+      if (element) {
+        const navOffset = 64;
+        const top = element.getBoundingClientRect().top + window.scrollY - navOffset;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+      }
+    };
+
+    if (wasMobileOpen) {
+      window.setTimeout(performScroll, 150);
+    } else {
+      performScroll();
+    }
   };
 
   return (
@@ -129,8 +141,14 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal }) => {
           {/* Mobile menu button */}
           <div className="md:hidden flex items-center gap-4">
             <motion.button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="inline-flex items-center justify-center p-2 rounded-md text-cyber-text hover:text-cyber-cyan transition-colors"
+              type="button"
+              aria-label="Toggle navigation menu"
+              aria-expanded={isMobileMenuOpen}
+              onClick={() => {
+                playSound('click');
+                setIsMobileMenuOpen((prev) => !prev);
+              }}
+              className="inline-flex items-center justify-center p-2 rounded-md text-cyber-text hover:text-cyber-cyan transition-colors touch-manipulation"
               whileTap={{ scale: 0.95 }}
             >
               {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -140,59 +158,62 @@ const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal }) => {
       </div>
 
       {/* Mobile Menu */}
-      <motion.div
-        initial={false}
-        animate={{
-          height: isMobileMenuOpen ? 'auto' : 0,
-          opacity: isMobileMenuOpen ? 1 : 0,
-        }}
-        className="md:hidden overflow-hidden backdrop-cyber border-t border-cyber-cyan/30 bg-cyber-bg/95"
-      >
-        <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-          {navItems.map((item) => (
-            <motion.button
-              key={item.name}
-              onClick={() => {
-                playSound('click');
-                scrollToSection(item.href);
-              }}
-              className="block px-3 py-2 text-base font-medium hover:text-cyber-cyan transition-colors w-full text-left"
-              whileHover={{ x: 10 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              {item.name}
-            </motion.button>
-          ))}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.2 }}
+            className="md:hidden backdrop-cyber border-t border-cyber-cyan/30 bg-cyber-bg/95 shadow-lg"
+          >
+            <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+              {navItems.map((item) => (
+                <button
+                  key={item.name}
+                  type="button"
+                  onClick={() => {
+                    playSound('click');
+                    scrollToSection(item.href);
+                  }}
+                  className="block px-3 py-2.5 text-base font-medium text-cyber-text hover:text-cyber-cyan hover:bg-cyber-cyan/10 rounded-lg transition-colors w-full text-left touch-manipulation"
+                >
+                  {item.name}
+                </button>
+              ))}
 
-          {/* Mobile Terminal & Audio toggle */}
-          <div className="flex gap-4 px-3 py-3 border-t border-cyber-surface/50 mt-2">
-            <motion.button
-              onClick={() => {
-                playSound('click');
-                onOpenTerminal();
-                setIsMobileMenuOpen(false);
-              }}
-              className="flex-1 flex items-center justify-center gap-2 py-2 border border-cyber-cyan text-cyber-cyan rounded-lg font-cyber text-sm font-semibold hover:bg-cyber-cyan/10"
-              whileTap={{ scale: 0.95 }}
-            >
-              <Terminal size={16} />
-              Terminal
-            </motion.button>
+              {/* Mobile Terminal & Audio toggle */}
+              <div className="flex gap-4 px-3 py-3 border-t border-cyber-surface/50 mt-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    playSound('click');
+                    setIsMobileMenuOpen(false);
+                    onOpenTerminal();
+                  }}
+                  className="flex-1 flex items-center justify-center gap-2 py-2.5 border border-cyber-cyan text-cyber-cyan rounded-lg font-cyber text-sm font-semibold hover:bg-cyber-cyan/10 touch-manipulation"
+                >
+                  <Terminal size={16} />
+                  Terminal
+                </button>
 
-            <motion.button
-              onClick={toggleAudio}
-              className={`px-4 py-2 border rounded-lg flex items-center justify-center ${
-                isAudioEnabled 
-                  ? 'border-cyber-cyan text-cyber-cyan' 
-                  : 'border-cyber-text-muted text-cyber-text-muted'
-              }`}
-              whileTap={{ scale: 0.95 }}
-            >
-              {isAudioEnabled ? <Volume2 size={18} /> : <VolumeX size={18} />}
-            </motion.button>
-          </div>
-        </div>
-      </motion.div>
+                <button
+                  type="button"
+                  aria-label={isAudioEnabled ? 'Mute audio' : 'Unmute audio'}
+                  onClick={toggleAudio}
+                  className={`px-4 py-2.5 border rounded-lg flex items-center justify-center touch-manipulation ${
+                    isAudioEnabled 
+                      ? 'border-cyber-cyan text-cyber-cyan' 
+                      : 'border-cyber-text-muted text-cyber-text-muted'
+                  }`}
+                >
+                  {isAudioEnabled ? <Volume2 size={18} /> : <VolumeX size={18} />}
+                </button>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </motion.nav>
   );
 };

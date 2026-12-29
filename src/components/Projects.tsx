@@ -291,7 +291,7 @@ const Projects: React.FC = () => {
                     </div>
 
                     {/* Action Buttons */}
-                    <div className="flex gap-4 pt-2">
+                    <div className="flex flex-wrap gap-2 sm:gap-3 pt-2">
                       {project.demoAlert ? (
                         <motion.button
                           onClick={() => {
@@ -299,11 +299,11 @@ const Projects: React.FC = () => {
                             alert(project.demoAlert);
                           }}
                           onMouseEnter={() => playSound('hover')}
-                          className="flex items-center gap-1.5 px-4 py-2 bg-cyber-cyan text-cyber-bg rounded-lg font-semibold text-xs sm:text-sm hover:bg-cyber-violet hover:text-cyber-text transition-all duration-300"
+                          className="flex-1 min-w-[88px] flex items-center justify-center gap-1.5 px-2.5 sm:px-4 py-1.5 sm:py-2 bg-cyber-cyan text-cyber-bg rounded-lg font-semibold text-[11px] sm:text-sm whitespace-nowrap hover:bg-cyber-violet hover:text-cyber-text transition-all duration-300"
                           whileHover={{ scale: 1.05 }}
                           whileTap={{ scale: 0.95 }}
                         >
-                          <ExternalLink size={14} />
+                          <ExternalLink size={13} className="shrink-0" />
                           Live Demo
                         </motion.button>
                       ) : (
@@ -313,11 +313,11 @@ const Projects: React.FC = () => {
                           rel="noopener noreferrer"
                           onClick={() => playSound('click')}
                           onMouseEnter={() => playSound('hover')}
-                          className="flex items-center gap-1.5 px-4 py-2 bg-cyber-cyan text-cyber-bg rounded-lg font-semibold text-xs sm:text-sm hover:bg-cyber-violet hover:text-cyber-text transition-all duration-300"
+                          className="flex-1 min-w-[88px] flex items-center justify-center gap-1.5 px-2.5 sm:px-4 py-1.5 sm:py-2 bg-cyber-cyan text-cyber-bg rounded-lg font-semibold text-[11px] sm:text-sm whitespace-nowrap hover:bg-cyber-violet hover:text-cyber-text transition-all duration-300"
                           whileHover={{ scale: 1.05 }}
                           whileTap={{ scale: 0.95 }}
                         >
-                          <ExternalLink size={14} />
+                          <ExternalLink size={13} className="shrink-0" />
                           Live Demo
                         </motion.a>
                       )}
@@ -329,11 +329,11 @@ const Projects: React.FC = () => {
                             alert(project.githubAlert);
                           }}
                           onMouseEnter={() => playSound('hover')}
-                          className="flex items-center gap-1.5 px-4 py-2 border border-cyber-cyan/50 text-cyber-cyan rounded-lg font-semibold text-xs sm:text-sm hover:bg-cyber-cyan hover:text-cyber-bg transition-all duration-300"
+                          className="flex-1 min-w-[72px] flex items-center justify-center gap-1.5 px-2.5 sm:px-4 py-1.5 sm:py-2 border border-cyber-cyan/50 text-cyber-cyan rounded-lg font-semibold text-[11px] sm:text-sm whitespace-nowrap hover:bg-cyber-cyan hover:text-cyber-bg transition-all duration-300"
                           whileHover={{ scale: 1.05 }}
                           whileTap={{ scale: 0.95 }}
                         >
-                          <Github size={14} />
+                          <Github size={13} className="shrink-0" />
                           Code
                         </motion.button>
                       ) : (
@@ -343,11 +343,11 @@ const Projects: React.FC = () => {
                           rel="noopener noreferrer"
                           onClick={() => playSound('click')}
                           onMouseEnter={() => playSound('hover')}
-                          className="flex items-center gap-1.5 px-4 py-2 border border-cyber-cyan/50 text-cyber-cyan rounded-lg font-semibold text-xs sm:text-sm hover:bg-cyber-cyan hover:text-cyber-bg transition-all duration-300"
+                          className="flex-1 min-w-[72px] flex items-center justify-center gap-1.5 px-2.5 sm:px-4 py-1.5 sm:py-2 border border-cyber-cyan/50 text-cyber-cyan rounded-lg font-semibold text-[11px] sm:text-sm whitespace-nowrap hover:bg-cyber-cyan hover:text-cyber-bg transition-all duration-300"
                           whileHover={{ scale: 1.05 }}
                           whileTap={{ scale: 0.95 }}
                         >
-                          <Github size={14} />
+                          <Github size={13} className="shrink-0" />
                           Code
                         </motion.a>
                       )}
