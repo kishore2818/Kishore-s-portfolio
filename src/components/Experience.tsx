@@ -28,29 +28,15 @@ const Experience: React.FC = () => {
     },
     {
       type: 'work',
-      title: 'Full Stack Developer (Intern)',
-      company: 'Mahat Labs Pvt Ltd',
-      location: 'India',
-      period: '28-Day Internship',
-      description: 'Learned full-stack technologies and gained hands-on experience in developing full-stack applications during a 28-day internship, strengthening practical skills in frontend and backend development.',
-      achievements: [
-        '💻 Developed full-stack web applications end-to-end',
-        '🎨 Strengthened practical frontend & UI engineering skills',
-        '⚙️ Built and integrated backend APIs and server workflows'
-      ],
-      icon: <Briefcase className="w-5 h-5" />,
-    },
-    {
-      type: 'work',
-      title: 'MERN-Stack Developer',
-      company: 'Mobile Application Hub',
-      location: 'NEC Campus Office',
+      title: 'MERN-Stack Developer & Full Stack Intern',
+      company: 'Mobile Application Hub · Mahat Labs Pvt Ltd',
+      location: 'NEC Campus / India',
       period: '2024 - 2025',
-      description: 'Developed and maintained multiple client projects using React, Node.js, and various cloud services. Collaborated with designers and product managers in an agile environment.',
+      description: 'Built production MERN applications at Mobile Application Hub and completed a 28-day full-stack internship at Mahat Labs Pvt Ltd.',
       achievements: [
-        '💻 Built 15+ production applications from scratch',
-        '🔌 Integrated third-party APIs and payment gateways',
-        '🚀 Scaled developer pipeline and codebase structures'
+        '💻 Built 15+ MERN & end-to-end full-stack apps',
+        '🔌 Integrated REST APIs, payments & server workflows',
+        '🚀 Strengthened UI, cloud & scalable code pipelines'
       ],
       icon: <Briefcase className="w-5 h-5" />,
     },
