@@ -265,7 +265,7 @@ const Experience: React.FC = () => {
                 rel="noopener noreferrer"
                 onClick={() => playSound('success')}
                 onMouseEnter={() => playSound('hover')}
-                className="inline-flex items-center gap-3 px-8 py-4 border-2 border-cyber-cyan text-cyber-cyan hover:bg-cyber-cyan hover:text-cyber-bg rounded-lg font-cyber font-bold text-lg transition-all duration-300 shadow-[0_0_20px_rgba(0,255,255,0.15)]"
+                className="inline-flex items-center justify-center w-full max-w-xs sm:w-auto sm:max-w-none gap-3 px-6 sm:px-8 py-3.5 sm:py-4 border-2 border-cyber-cyan text-cyber-cyan hover:bg-cyber-cyan hover:text-cyber-bg rounded-lg font-cyber font-bold text-base sm:text-lg transition-all duration-300 shadow-[0_0_20px_rgba(0,255,255,0.15)]"
                 whileHover={{
                   scale: 1.05,
                   boxShadow: '0 0 35px rgba(0, 255, 255, 0.6)'
@@ -281,7 +281,7 @@ const Experience: React.FC = () => {
                 download="KISHORE_ABINASH_A_CV.pdf"
                 onClick={() => playSound('success')}
                 onMouseEnter={() => playSound('hover')}
-                className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-cyber-cyan to-cyber-violet text-cyber-bg rounded-lg font-cyber font-bold text-lg shadow-[0_0_20px_rgba(0,255,255,0.2)]"
+                className="inline-flex items-center justify-center w-full max-w-xs sm:w-auto sm:max-w-none gap-3 px-6 sm:px-8 py-3.5 sm:py-4 bg-gradient-to-r from-cyber-cyan to-cyber-violet text-cyber-bg rounded-lg font-cyber font-bold text-base sm:text-lg shadow-[0_0_20px_rgba(0,255,255,0.2)]"
                 whileHover={{
                   scale: 1.05,
                   boxShadow: '0 0 35px rgba(0, 255, 255, 0.6)'

@@ -6,7 +6,7 @@ import { playSound } from '../utils/audio';
 
 const About: React.FC = () => {
   const [ref, inView] = useInView({
-    threshold: 0.3,
+    threshold: 0.08,
     triggerOnce: true,
   });
 
@@ -96,27 +96,27 @@ const About: React.FC = () => {
                  Beyond technical expertise, I bring strong organizational and teamwork skills. I am passionate about innovation, continuous learning, and delivering impactful digital solutions.
                 </p>
                 <p>
-                  I am also a Cloud Practitioner (Learner), actively exploring cloud architecture, deployment workflows, and scalable cloud services to power modern applications.
+                  I am also a Cloud Practitioner, actively exploring cloud architecture, deployment workflows, and scalable cloud services to power modern applications.
                 </p>
               </div>
             </div>
 
             {/* Passions Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div className="grid grid-cols-2 gap-3 sm:gap-6">
               {passions.map((passion, index) => (
                 <motion.div
                   key={passion.title}
                   variants={itemVariants}
-                  className="card-cyber p-6 rounded-lg group"
+                  className="card-cyber p-3.5 sm:p-6 rounded-lg group"
                   whileHover={{ scale: 1.02 }}
                 >
-                  <div className="text-cyber-cyan mb-3 group-hover:text-cyber-violet transition-colors">
+                  <div className="text-cyber-cyan mb-2 sm:mb-3 group-hover:text-cyber-violet transition-colors">
                     {passion.icon}
                   </div>
-                  <h4 className="font-cyber font-semibold text-cyber-text mb-2">
+                  <h4 className="font-cyber font-semibold text-cyber-text text-sm sm:text-base mb-1 sm:mb-2">
                     {passion.title}
                   </h4>
-                  <p className="text-sm text-cyber-text-muted">
+                  <p className="text-xs sm:text-sm text-cyber-text-muted">
                     {passion.description}
                   </p>
                 </motion.div>
@@ -130,12 +130,12 @@ const About: React.FC = () => {
               Technical Arsenal
             </h3>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 lg:gap-8">
               {skills.map((skillGroup, groupIndex) => (
                 <motion.div
                   key={skillGroup.category}
                   variants={itemVariants}
-                  className="space-y-4 bg-cyber-bg-secondary/40 p-5 rounded-lg border border-cyber-surface/40 hover:border-cyber-violet/30 transition-all duration-300"
+                  className="space-y-3 sm:space-y-4 bg-cyber-bg-secondary/40 p-3.5 sm:p-5 rounded-lg border border-cyber-surface/40 hover:border-cyber-violet/30 transition-all duration-300"
                 >
                   <h4 className="font-cyber font-semibold text-cyber-cyan text-lg border-b border-cyber-cyan/30 pb-2">
                     {skillGroup.category}

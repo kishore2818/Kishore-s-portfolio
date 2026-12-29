@@ -10,7 +10,7 @@ const Hero: React.FC = () => {
   const titles = [
     'Web & AI Developer',
     'Full-Stack Engineer',
-    'Cloud Practitioner (Learner)',
+    'Cloud Practitioner',
     'Digital Innovator',
     'Tech Enthusiast'
   ];
@@ -45,23 +45,23 @@ const Hero: React.FC = () => {
   };
 
   return (
-    <section id="home" className="relative min-h-screen flex lg:items-center justify-center pt-24 pb-12 lg:py-0 px-4 sm:px-6 lg:px-8">
+    <section id="home" className="relative min-h-screen flex items-center justify-center pt-20 pb-12 sm:pt-24 lg:py-0 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto w-full flex items-center">
-        <div className="grid lg:grid-cols-2 gap-12 items-center w-full">
+        <div className="grid lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-12 items-center w-full">
 
-          {/* Left: Text Content */}
+          {/* Left: Text Content (below photo on mobile, left on desktop) */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
-            className="space-y-8 text-center lg:text-left"
+            className="space-y-4 sm:space-y-6 lg:space-y-8 text-center lg:text-left order-2 lg:order-1"
           >
             {/* Greeting */}
             <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.2 }}
-              className="text-cyber-cyan text-lg font-cyber"
+              className="text-cyber-cyan text-base sm:text-lg font-cyber"
             >
               Hello, my name is
             </motion.p>
@@ -71,7 +71,7 @@ const Hero: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
-              className="text-3xl sm:text-4xl lg:text-5xl font-cyber font-bold text-gradient-cyber mb-4 whitespace-normal md:whitespace-nowrap"
+              className="text-3xl sm:text-4xl lg:text-5xl font-cyber font-bold text-gradient-cyber mb-2 sm:mb-4 whitespace-normal md:whitespace-nowrap"
             >
               Kishore Abinash
             </motion.h1>
@@ -81,9 +81,9 @@ const Hero: React.FC = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.6 }}
-              className="h-16 flex items-center lg:justify-start justify-center"
+              className="min-h-[3.25rem] sm:min-h-[4rem] flex items-center lg:justify-start justify-center"
             >
-              <h2 className="text-2xl sm:text-4xl font-cyber font-semibold text-cyber-text typing-cursor">
+              <h2 className="text-xl sm:text-3xl lg:text-4xl font-cyber font-semibold text-cyber-text typing-cursor">
                 {displayText}
               </h2>
             </motion.div>
@@ -93,7 +93,7 @@ const Hero: React.FC = () => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.8 }}
-              className="text-lg sm:text-xl text-cyber-text-muted max-w-2xl leading-relaxed"
+              className="text-base sm:text-lg lg:text-xl text-cyber-text-muted max-w-2xl mx-auto lg:mx-0 leading-relaxed"
             >
               I craft exceptional digital experiences through cutting-edge web technologies
               and artificial intelligence, turning complex problems into elegant solutions.
@@ -104,11 +104,11 @@ const Hero: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1 }}
-              className="flex flex-col sm:flex-row flex-wrap gap-4 lg:justify-start justify-center items-center mt-12"
+              className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 lg:justify-start justify-center items-center mt-6 sm:mt-10"
             >
               <motion.button
                 onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
-                className="button-cyber px-8 py-3 rounded-lg font-semibold text-lg"
+                className="button-cyber w-full max-w-xs sm:w-auto sm:max-w-none justify-center px-6 sm:px-8 py-3 rounded-lg font-semibold text-base sm:text-lg"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
@@ -119,7 +119,7 @@ const Hero: React.FC = () => {
                 href="/projects/KISHORE_ABINASH_A_CV.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-6 py-3 rounded-lg font-semibold text-lg border border-cyber-cyan text-cyber-cyan hover:bg-cyber-cyan hover:text-cyber-bg transition-all duration-300"
+                className="flex items-center justify-center w-full max-w-xs sm:w-auto sm:max-w-none gap-2 px-6 py-3 rounded-lg font-semibold text-base sm:text-lg border border-cyber-cyan text-cyber-cyan hover:bg-cyber-cyan hover:text-cyber-bg transition-all duration-300"
                 whileHover={{ scale: 1.05, boxShadow: '0 0 30px rgba(0, 255, 255, 0.6)' }}
                 whileTap={{ scale: 0.95 }}
               >
@@ -130,7 +130,7 @@ const Hero: React.FC = () => {
               <motion.a
                 href="/projects/KISHORE_ABINASH_A_CV.pdf"
                 download="KISHORE_ABINASH_A_CV.pdf"
-                className="flex items-center gap-2 px-6 py-3 rounded-lg font-semibold text-lg border border-cyber-violet text-cyber-violet hover:bg-cyber-violet hover:text-cyber-bg transition-all duration-300"
+                className="flex items-center justify-center w-full max-w-xs sm:w-auto sm:max-w-none gap-2 px-6 py-3 rounded-lg font-semibold text-base sm:text-lg border border-cyber-violet text-cyber-violet hover:bg-cyber-violet hover:text-cyber-bg transition-all duration-300"
                 whileHover={{ scale: 1.05, boxShadow: '0 0 30px rgba(139, 92, 246, 0.6)' }}
                 whileTap={{ scale: 0.95 }}
               >
@@ -140,12 +140,12 @@ const Hero: React.FC = () => {
             </motion.div>
           </motion.div>
 
-          {/* Right: Profile Photo */}
+          {/* Right: Profile Photo (first on mobile, right on desktop) */}
           <motion.div
             initial={{ opacity: 0, x: 50 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="flex justify-center items-center"
+            className="flex justify-center items-center order-1 lg:order-2"
             style={{ perspective: 1000 }}
           >
             <motion.div
@@ -203,7 +203,7 @@ const Hero: React.FC = () => {
 
               {/* Photo container - full portrait 1004x1567 */}
               <div
-                className="relative w-64 sm:w-72 md:w-80 rounded-2xl overflow-hidden bg-cyber-surface"
+                className="relative w-52 sm:w-64 md:w-72 lg:w-80 rounded-2xl overflow-hidden bg-cyber-surface"
                 style={{
                   aspectRatio: '1004 / 1567',
                 }}

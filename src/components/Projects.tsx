@@ -215,7 +215,7 @@ const Projects: React.FC = () => {
           {/* Projects Grid */}
           <motion.div 
             layout
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pt-6"
+            className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 lg:gap-8 pt-6"
           >
             {filteredProjects.map((project) => (
               <motion.div
@@ -223,7 +223,7 @@ const Projects: React.FC = () => {
                 layout
                 variants={cardVariants}
                 className={`card-cyber rounded-xl overflow-hidden group flex flex-col h-full ${
-                  project.featured ? 'lg:col-span-2' : ''
+                  project.featured ? 'col-span-2 lg:col-span-2' : ''
                 }`}
                 whileHover={{
                   scale: 1.01,
@@ -236,7 +236,7 @@ const Projects: React.FC = () => {
                     src={project.image}
                     alt={project.title}
                     className={`w-full ${
-                      project.featured ? 'h-64 sm:h-72 lg:h-96' : 'h-48 sm:h-56'
+                      project.featured ? 'h-48 sm:h-72 lg:h-96' : 'h-32 sm:h-56'
                     } object-cover transition-transform duration-500 group-hover:scale-105`}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-cyber-bg via-transparent to-transparent opacity-70" />
@@ -266,13 +266,13 @@ const Projects: React.FC = () => {
                 </div>
 
                 {/* Project Content */}
-                <div className="p-6 space-y-4 flex flex-col flex-1 justify-between">
-                  <div className="space-y-3">
-                    <h3 className="text-lg sm:text-xl font-cyber font-bold text-cyber-text group-hover:text-cyber-cyan transition-colors">
+                <div className="p-3.5 sm:p-6 space-y-2.5 sm:space-y-4 flex flex-col flex-1 justify-between">
+                  <div className="space-y-1.5 sm:space-y-3">
+                    <h3 className="text-sm sm:text-lg lg:text-xl font-cyber font-bold text-cyber-text group-hover:text-cyber-cyan transition-colors leading-snug">
                       {project.title}
                     </h3>
 
-                    <p className="text-cyber-text-muted text-sm leading-relaxed">
+                    <p className="text-cyber-text-muted text-xs sm:text-sm leading-relaxed line-clamp-3 sm:line-clamp-none">
                       {project.description}
                     </p>
                   </div>
