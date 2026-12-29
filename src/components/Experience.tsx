@@ -17,7 +17,7 @@ const Experience: React.FC = () => {
       company: 'Ricoz Innovations',
       link: 'https://innovation.ricoz.in/',
       location: 'India',
-      period: 'Internship',
+      period: 'Nov – Present',
       description: 'Worked as an Intern at Ricoz Innovations, contributing to modern web engineering, digital product development, and innovation workflows.',
       achievements: [
         '💻 Contributed to full-stack web and product development',
