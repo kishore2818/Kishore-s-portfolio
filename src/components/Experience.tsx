@@ -26,6 +26,20 @@ const Experience: React.FC = () => {
       icon: <Briefcase className="w-5 h-5" />,
     },
     {
+      type: 'work',
+      title: 'Full Stack Developer (Intern)',
+      company: 'Mahat Labs Pvt Ltd',
+      location: 'India',
+      period: '28-Day Internship',
+      description: 'Learned full-stack technologies and gained hands-on experience in developing full-stack applications during a 28-day internship, strengthening practical skills in frontend and backend development.',
+      achievements: [
+        '💻 Developed full-stack web applications end-to-end',
+        '🎨 Strengthened practical frontend & UI engineering skills',
+        '⚙️ Built and integrated backend APIs and server workflows'
+      ],
+      icon: <Briefcase className="w-5 h-5" />,
+    },
+    {
       type: 'education',
       title: 'Bachelor of Computer Science Engineering',
       company: 'Nandha Engineering College',
