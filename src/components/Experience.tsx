@@ -146,29 +146,29 @@ const Experience: React.FC = () => {
           {/* Timeline Wrapper */}
           <div className="relative">
             {/* Center Line for Timeline */}
-            <div className="absolute left-4 md:left-1/2 transform md:-translate-x-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-cyber-cyan via-cyber-violet to-cyber-pink" />
+            <div className="absolute left-1/2 transform -translate-x-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-cyber-cyan via-cyber-violet to-cyber-pink" />
 
-            <div className="space-y-12">
+            <div className="space-y-8 sm:space-y-12">
               {experiences.map((exp, index) => (
                 <motion.div
                   key={index}
                   variants={itemVariants}
                   className={`relative flex items-start ${
-                    index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'
-                  } flex-col md:gap-8`}
+                    index % 2 === 0 ? 'flex-row' : 'flex-row-reverse'
+                  } gap-4 sm:gap-8`}
                 >
                   {/* Timeline Dot Indicator */}
                   <div
-                    className="absolute left-4 md:left-1/2 transform md:-translate-x-1/2 w-4 h-4 bg-cyber-bg border-2 border-current rounded-full z-10 mt-6"
+                    className="absolute left-1/2 transform -translate-x-1/2 w-3.5 h-3.5 sm:w-4 sm:h-4 bg-cyber-bg border-2 border-current rounded-full z-10 mt-5 sm:mt-6"
                     style={{ color: `var(--${getTypeColor(exp.type)})` }}
                   >
                     <div className="absolute inset-1 rounded-full bg-current opacity-60 animate-ping" />
                   </div>
 
                   {/* Experience Card */}
-                  <div className={`w-full md:w-5/12 ml-12 md:ml-0 ${index % 2 === 0 ? 'md:text-right' : 'md:text-left'}`}>
+                  <div className={`w-[45%] sm:w-5/12 ${index % 2 === 0 ? 'text-right' : 'text-left'}`}>
                     <motion.div
-                      className={`card-cyber p-6 rounded-xl space-y-4 border ${
+                      className={`card-cyber p-3 sm:p-6 rounded-xl space-y-2.5 sm:space-y-4 border ${
                         exp.type === 'achievement'
                           ? 'border-cyber-pink/60 shadow-[0_0_20px_rgba(255,0,255,0.15)] bg-cyber-pink/5'
                           : 'border-cyber-cyan/35'
@@ -180,8 +180,8 @@ const Experience: React.FC = () => {
                     >
                       {/* Type Badge */}
                       <div
-                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-cyber font-bold border ${
-                          index % 2 === 0 ? 'md:ml-auto' : ''
+                        className={`inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full text-[9px] sm:text-xs font-cyber font-bold border ${
+                          index % 2 === 0 ? 'ml-auto' : ''
                         }`}
                         style={{
                           color: `var(--${getTypeColor(exp.type)})`,
@@ -190,41 +190,41 @@ const Experience: React.FC = () => {
                         }}
                       >
                         {exp.icon}
-                        {getTypeLabel(exp.type).toUpperCase()}
+                        <span className="truncate">{getTypeLabel(exp.type).toUpperCase()}</span>
                       </div>
 
                       {/* Header info */}
                       <div className="space-y-1">
-                        <h3 className="text-xl font-cyber font-bold text-cyber-text">
+                        <h3 className="text-xs sm:text-xl font-cyber font-bold text-cyber-text leading-snug">
                           {exp.title}
                         </h3>
                         <p
-                          className="text-lg font-semibold"
+                          className="text-[11px] sm:text-lg font-semibold leading-snug"
                           style={{ color: `var(--${getTypeColor(exp.type)})` }}
                         >
                           {exp.company}
                         </p>
-                        <div className={`flex flex-wrap gap-3 text-sm text-cyber-text-muted justify-start ${
-                          index % 2 === 0 ? 'md:justify-end' : 'md:justify-start'
+                        <div className={`flex flex-wrap gap-1.5 sm:gap-3 text-[10px] sm:text-sm text-cyber-text-muted ${
+                          index % 2 === 0 ? 'justify-end' : 'justify-start'
                         }`}>
-                          <span className="flex items-center gap-1.5">
-                            <Calendar size={14} />
+                          <span className="flex items-center gap-1 sm:gap-1.5">
+                            <Calendar size={12} className="sm:w-[14px] sm:h-[14px] shrink-0" />
                             {exp.period}
                           </span>
-                          <span className="flex items-center gap-1.5">
-                            <MapPin size={14} />
+                          <span className="flex items-center gap-1 sm:gap-1.5">
+                            <MapPin size={12} className="sm:w-[14px] sm:h-[14px] shrink-0" />
                             {exp.location}
                           </span>
                         </div>
                       </div>
 
                       {/* Description */}
-                      <p className="text-cyber-text-muted text-sm leading-relaxed">
+                      <p className="text-cyber-text-muted text-[11px] sm:text-sm leading-relaxed">
                         {exp.description}
                       </p>
 
                       {/* Bullet points styled as mini consoles */}
-                      <div className="space-y-2.5 pt-2">
+                      <div className="space-y-1.5 sm:space-y-2.5 pt-1 sm:pt-2">
                         {exp.achievements.map((achievement, achIndex) => {
                           // Separate emoji icon and string text
                           const emojiMatch = achievement.match(/^([\uD800-\uDBFF][\uDC00-\uDFFF]|\S+)/);
@@ -234,13 +234,13 @@ const Experience: React.FC = () => {
                           return (
                             <div
                               key={achIndex}
-                              className={`p-2.5 rounded-lg border text-xs text-cyber-text-muted flex gap-3 text-left items-start ${
+                              className={`p-1.5 sm:p-2.5 rounded-lg border text-[10px] sm:text-xs text-cyber-text-muted flex gap-1.5 sm:gap-3 text-left items-start ${
                                 exp.type === 'achievement'
                                   ? 'border-cyber-pink/20 bg-cyber-pink/5 hover:border-cyber-pink/40 hover:text-cyber-text'
                                   : 'border-cyber-surface/60 hover:border-cyber-cyan/30 hover:text-cyber-text'
                               } transition-all duration-300`}
                             >
-                              <span className="text-base select-none mt-0.5">{emoji}</span>
+                              <span className="text-xs sm:text-base select-none mt-0.5">{emoji}</span>
                               <span className="leading-normal flex-1">{text}</span>
                             </div>
                           );
