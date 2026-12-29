@@ -141,9 +141,9 @@ const Contact: React.FC = () => {
             <div className="w-20 h-1 bg-cyber-violet mx-auto mt-6 glow-violet" />
           </motion.div>
 
-          <div className="grid lg:grid-cols-2 gap-12">
+          <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
             {/* Contact Details & Social Links */}
-            <motion.div variants={itemVariants} className="space-y-8">
+            <motion.div variants={itemVariants} className="space-y-8 min-w-0 w-full">
               <div>
                 <h3 className="text-2xl font-cyber font-bold text-cyber-cyan mb-6">
                   Get In Touch
@@ -165,14 +165,14 @@ const Contact: React.FC = () => {
                     whileHover={{ scale: 1.02 }}
                     onMouseEnter={() => playSound('hover')}
                   >
-                    <div className="p-2.5 bg-cyber-surface/60 rounded-md border border-cyber-surface">
+                    <div className="p-2.5 bg-cyber-surface/60 rounded-md border border-cyber-surface shrink-0">
                       {info.icon}
                     </div>
-                    <div>
+                    <div className="min-w-0 flex-1">
                       <p className="text-xs text-cyber-text-muted font-mono uppercase tracking-wider">
                         {info.label}
                       </p>
-                      <p className="text-cyber-text font-medium">
+                      <p className="text-cyber-text font-medium break-words text-sm sm:text-base">
                         {info.value}
                       </p>
                     </div>
@@ -198,18 +198,18 @@ const Contact: React.FC = () => {
                       onClick={() => playSound('click')}
                       onMouseEnter={() => playSound('hover')}
                     >
-                      <div className="text-current transition-colors">
+                      <div className="text-current transition-colors shrink-0">
                         {social.icon}
                       </div>
-                      <div className="flex-1">
-                        <p className="font-medium text-cyber-text group-hover:text-cyber-cyan transition-colors">
+                      <div className="flex-1 min-w-0">
+                        <p className="font-medium text-cyber-text group-hover:text-cyber-cyan transition-colors truncate">
                           {social.name}
                         </p>
-                        <p className="text-xs text-cyber-text-muted font-mono">
+                        <p className="text-xs text-cyber-text-muted font-mono truncate">
                           {social.label}
                         </p>
                       </div>
-                      <ExternalLink className="w-4 h-4 text-cyber-text-muted group-hover:text-cyber-cyan transition-colors" />
+                      <ExternalLink className="w-4 h-4 text-cyber-text-muted group-hover:text-cyber-cyan transition-colors shrink-0" />
                     </motion.a>
                   ))}
                 </div>
@@ -217,7 +217,7 @@ const Contact: React.FC = () => {
             </motion.div>
 
             {/* Direct Form */}
-            <motion.div variants={itemVariants} className="space-y-6">
+            <motion.div variants={itemVariants} className="space-y-6 min-w-0 w-full">
               <h3 className="text-2xl font-cyber font-bold text-cyber-violet">
                 Send a Message
               </h3>

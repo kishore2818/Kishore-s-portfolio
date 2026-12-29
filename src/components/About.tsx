@@ -81,7 +81,7 @@ const About: React.FC = () => {
 
           {/* Bio Section */}
           <motion.div variants={itemVariants} className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6">
+            <div className="space-y-6 min-w-0">
               <h3 className="text-2xl font-cyber font-semibold text-cyber-cyan">
                 Building the Future, One Line at a Time
               </h3>
