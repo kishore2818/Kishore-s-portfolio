@@ -95,6 +95,9 @@ const About: React.FC = () => {
                 <p>
                  Beyond technical expertise, I bring strong organizational and teamwork skills. I am passionate about innovation, continuous learning, and delivering impactful digital solutions.
                 </p>
+                <p>
+                  I am also a Cloud Practitioner (Learner), actively exploring cloud architecture, deployment workflows, and scalable cloud services to power modern applications.
+                </p>
               </div>
             </div>
 

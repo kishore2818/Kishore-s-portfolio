@@ -10,6 +10,7 @@ const Hero: React.FC = () => {
   const titles = [
     'Web & AI Developer',
     'Full-Stack Engineer',
+    'Cloud Practitioner (Learner)',
     'Digital Innovator',
     'Tech Enthusiast'
   ];

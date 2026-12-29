@@ -356,7 +356,7 @@ const Contact: React.FC = () => {
               "Let's build something incredible together."
             </p>
             <p className="text-cyber-text-muted font-mono text-sm">
-              © {new Date().getFullYear()} Kishore Abinash. All Rights Reserved.
+              © Kishore Abinash. All Rights Reserved.
             </p>
           </motion.div>
         </motion.div>
