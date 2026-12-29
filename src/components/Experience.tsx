@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { Download, Eye, Calendar, MapPin, Award, GraduationCap, Briefcase } from 'lucide-react';
+import { Download, Eye, Calendar, MapPin, Award, GraduationCap, Briefcase, ExternalLink } from 'lucide-react';
 import { playSound } from '../utils/audio';
 
 const Experience: React.FC = () => {
@@ -36,6 +36,21 @@ const Experience: React.FC = () => {
         '💻 Developed full-stack web applications end-to-end',
         '🎨 Strengthened practical frontend & UI engineering skills',
         '⚙️ Built and integrated backend APIs and server workflows'
+      ],
+      icon: <Briefcase className="w-5 h-5" />,
+    },
+    {
+      type: 'work',
+      title: 'Intern',
+      company: 'Ricoz Innovations',
+      link: 'https://innovation.ricoz.in/',
+      location: 'India',
+      period: 'Internship',
+      description: 'Worked as an Intern at Ricoz Innovations, contributing to modern web engineering, digital product development, and innovation workflows.',
+      achievements: [
+        '💻 Contributed to full-stack web and product development',
+        '🚀 Collaborated on real-world engineering & innovation tasks',
+        '🌐 Platform: https://innovation.ricoz.in/'
       ],
       icon: <Briefcase className="w-5 h-5" />,
     },
@@ -216,7 +231,22 @@ const Experience: React.FC = () => {
                           className="text-[11px] sm:text-lg font-semibold leading-snug"
                           style={{ color: `var(--${getTypeColor(exp.type)})` }}
                         >
-                          {exp.company}
+                          {'link' in exp && exp.link ? (
+                            <a
+                              href={exp.link}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className={`inline-flex items-center gap-1 hover:underline ${
+                                index % 2 === 0 ? 'flex-row-reverse sm:flex-row' : ''
+                              }`}
+                              onClick={(e) => e.stopPropagation()}
+                            >
+                              {exp.company}
+                              <ExternalLink size={14} className="shrink-0" />
+                            </a>
+                          ) : (
+                            exp.company
+                          )}
                         </p>
                         <div className={`flex flex-wrap gap-1.5 sm:gap-3 text-[10px] sm:text-sm text-cyber-text-muted ${
                           index % 2 === 0 ? 'justify-end' : 'justify-start'
