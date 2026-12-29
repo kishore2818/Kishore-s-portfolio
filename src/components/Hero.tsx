@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Download, ArrowDown } from 'lucide-react';
+import { Download, ArrowDown, Eye } from 'lucide-react';
 
 const Hero: React.FC = () => {
   const [displayText, setDisplayText] = useState('');
@@ -103,7 +103,7 @@ const Hero: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1 }}
-              className="flex flex-col sm:flex-row gap-4 lg:justify-start justify-center items-center mt-12"
+              className="flex flex-col sm:flex-row flex-wrap gap-4 lg:justify-start justify-center items-center mt-12"
             >
               <motion.button
                 onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
@@ -115,15 +115,26 @@ const Hero: React.FC = () => {
               </motion.button>
 
               <motion.a
-                href="/projects/Kishore Abinash A.pdf"
+                href="/projects/KISHORE_ABINASH_A_CV.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-8 py-3 rounded-lg font-semibold text-lg border border-cyber-cyan text-cyber-cyan hover:bg-cyber-cyan hover:text-cyber-bg transition-all duration-300"
+                className="flex items-center gap-2 px-6 py-3 rounded-lg font-semibold text-lg border border-cyber-cyan text-cyber-cyan hover:bg-cyber-cyan hover:text-cyber-bg transition-all duration-300"
                 whileHover={{ scale: 1.05, boxShadow: '0 0 30px rgba(0, 255, 255, 0.6)' }}
                 whileTap={{ scale: 0.95 }}
               >
+                <Eye size={20} />
+                View Resume
+              </motion.a>
+
+              <motion.a
+                href="/projects/KISHORE_ABINASH_A_CV.pdf"
+                download="KISHORE_ABINASH_A_CV.pdf"
+                className="flex items-center gap-2 px-6 py-3 rounded-lg font-semibold text-lg border border-cyber-violet text-cyber-violet hover:bg-cyber-violet hover:text-cyber-bg transition-all duration-300"
+                whileHover={{ scale: 1.05, boxShadow: '0 0 30px rgba(139, 92, 246, 0.6)' }}
+                whileTap={{ scale: 0.95 }}
+              >
                 <Download size={20} />
-                Resume
+                Download CV
               </motion.a>
             </motion.div>
           </motion.div>

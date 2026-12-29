@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
-import { Download, Calendar, MapPin, Award, GraduationCap, Briefcase } from 'lucide-react';
+import { Download, Eye, Calendar, MapPin, Award, GraduationCap, Briefcase } from 'lucide-react';
 import { playSound } from '../utils/audio';
 
 const Experience: React.FC = () => {
@@ -253,26 +253,45 @@ const Experience: React.FC = () => {
             </div>
           </div>
 
-          {/* Resume Download Button */}
+          {/* Resume View & Download Buttons */}
           <motion.div
             variants={itemVariants}
             className="text-center pt-8"
           >
-            <motion.a
-              href="/projects/Kishore Abinash A.pdf"
-              download="Kishore Abinash A.pdf"
-              onClick={() => playSound('success')}
-              onMouseEnter={() => playSound('hover')}
-              className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-cyber-cyan to-cyber-violet text-cyber-bg rounded-lg font-cyber font-bold text-lg shadow-[0_0_20px_rgba(0,255,255,0.2)]"
-              whileHover={{
-                scale: 1.05,
-                boxShadow: '0 0 35px rgba(0, 255, 255, 0.6)'
-              }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <Download size={22} />
-              DOWNLOAD FULL RESUME
-            </motion.a>
+            <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
+              <motion.a
+                href="/projects/KISHORE_ABINASH_A_CV.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => playSound('success')}
+                onMouseEnter={() => playSound('hover')}
+                className="inline-flex items-center gap-3 px-8 py-4 border-2 border-cyber-cyan text-cyber-cyan hover:bg-cyber-cyan hover:text-cyber-bg rounded-lg font-cyber font-bold text-lg transition-all duration-300 shadow-[0_0_20px_rgba(0,255,255,0.15)]"
+                whileHover={{
+                  scale: 1.05,
+                  boxShadow: '0 0 35px rgba(0, 255, 255, 0.6)'
+                }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <Eye size={22} />
+                VIEW FULL RESUME
+              </motion.a>
+
+              <motion.a
+                href="/projects/KISHORE_ABINASH_A_CV.pdf"
+                download="KISHORE_ABINASH_A_CV.pdf"
+                onClick={() => playSound('success')}
+                onMouseEnter={() => playSound('hover')}
+                className="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-cyber-cyan to-cyber-violet text-cyber-bg rounded-lg font-cyber font-bold text-lg shadow-[0_0_20px_rgba(0,255,255,0.2)]"
+                whileHover={{
+                  scale: 1.05,
+                  boxShadow: '0 0 35px rgba(0, 255, 255, 0.6)'
+                }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <Download size={22} />
+                DOWNLOAD FULL RESUME
+              </motion.a>
+            </div>
             <p className="text-cyber-text-muted mt-3 text-xs tracking-wide uppercase font-mono">
               Complete work history, credentials, and verification sheets
             </p>
