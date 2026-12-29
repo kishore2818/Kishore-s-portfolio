@@ -28,15 +28,29 @@ const Experience: React.FC = () => {
     },
     {
       type: 'work',
-      title: 'MERN-Stack Developer & Full Stack Intern',
-      company: 'Mobile Application Hub · Mahat Labs Pvt Ltd',
-      location: 'NEC Campus / India',
-      period: '2024 - 2025',
-      description: 'Built production MERN applications at Mobile Application Hub and completed a 28-day full-stack internship at Mahat Labs Pvt Ltd.',
+      title: 'Full Stack Developer (Intern)',
+      company: 'Mahat Labs Pvt Ltd',
+      location: 'India',
+      period: '28-Day Internship',
+      description: 'Gained hands-on experience building full-stack web applications during a 28-day internship.',
       achievements: [
-        '💻 Built 15+ MERN & end-to-end full-stack apps',
-        '🔌 Integrated REST APIs, payments & server workflows',
-        '🚀 Strengthened UI, cloud & scalable code pipelines'
+        '💻 Built full-stack apps end-to-end',
+        '🎨 Frontend UI & responsive design',
+        '⚙️ Backend APIs & server workflows'
+      ],
+      icon: <Briefcase className="w-5 h-5" />,
+    },
+    {
+      type: 'work',
+      title: 'MERN-Stack Developer',
+      company: 'Mobile Application Hub',
+      location: 'NEC Campus Office',
+      period: '2024 - 2025',
+      description: 'Developed and maintained client projects using React, Node.js, and cloud services.',
+      achievements: [
+        '💻 Built 15+ production MERN apps',
+        '🔌 Integrated APIs & payment gateways',
+        '🚀 Scaled pipelines & code structures'
       ],
       icon: <Briefcase className="w-5 h-5" />,
     },
@@ -195,7 +209,7 @@ const Experience: React.FC = () => {
                     >
                       {/* Type Badge */}
                       <div
-                        className={`inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full text-[9px] sm:text-xs font-cyber font-bold border ${
+                        className={`inline-flex items-center max-w-full overflow-hidden gap-1 sm:gap-1.5 px-2 sm:px-3 py-0.5 sm:py-1 rounded-full text-[9px] sm:text-xs font-cyber font-bold border ${
                           index % 2 === 0 ? 'ml-auto' : ''
                         }`}
                         style={{
@@ -204,8 +218,15 @@ const Experience: React.FC = () => {
                           boxShadow: `0 0 10px rgba(var(--${getTypeColor(exp.type)}), 0.1)`
                         }}
                       >
-                        {exp.icon}
-                        <span className="truncate">{getTypeLabel(exp.type).toUpperCase()}</span>
+                        <span className="shrink-0 [&>svg]:w-3 [&>svg]:h-3 sm:[&>svg]:w-4 sm:[&>svg]:h-4">
+                          {exp.icon}
+                        </span>
+                        <span className="truncate sm:hidden">
+                          {exp.type === 'achievement' ? 'HONORS' : getTypeLabel(exp.type).toUpperCase()}
+                        </span>
+                        <span className="hidden sm:inline truncate">
+                          {getTypeLabel(exp.type).toUpperCase()}
+                        </span>
                       </div>
 
                       {/* Header info */}
